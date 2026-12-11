@@ -2,7 +2,9 @@ name: BingX Bot 4hs - Diario
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    # Corre 2 minutos después de cada cierre de vela de 4H (01:02, 05:02, 09:02, 13:02, 17:02 y 21:02 hora Argentina)
+    # El cierre de las 21:02 hs también captura el cierre de la vela Diaria (1D)
+    - cron: '2 0,4,8,12,16,20 * * *'
   workflow_dispatch:
 
 permissions:
@@ -23,11 +25,11 @@ jobs:
       - name: Instalar librerias
         run: pip install -r requirements.txt
 
-      - name: Ejecutar Escaner BINGX y PIONEX
+      - name: Ejecutar Escaner BINGX Spot (4H y Diario)
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python bot.py todos
+        run: python bot.py
 
       - name: Guardar memoria anti-spam
         run: |
@@ -37,5 +39,3 @@ jobs:
           git commit -m "Actualizar historial" || exit 0
           git pull --rebase
           git push
-
-          
