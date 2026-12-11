@@ -1,0 +1,41 @@
+name: BingX Bot 4hs - Diario
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v5
+
+      - name: Configurar Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Instalar librerias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar Escaner BINGX y PIONEX
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python bot.py todos
+
+      - name: Guardar memoria anti-spam
+        run: |
+          git config user.name "Bot Scanner"
+          git config user.email "actions@github.com"
+          git add historial_alertas.json || true
+          git commit -m "Actualizar historial" || exit 0
+          git pull --rebase
+          git push
+
+          
