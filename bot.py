@@ -23,7 +23,7 @@ def enviar_telegram(mensaje):
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
         print("Faltan configurar TELEGRAM_TOKEN o TELEGRAM_CHAT_ID")
         return
-    url = "https://" + "api." + chr(47) + "bot" + str(TELEGRAM_TOKEN) + "/sendMessage"
+    url = "https://api.telegram.org" + chr(47) + "bot" + str(TELEGRAM_TOKEN) + "/sendMessage"
     payload = {
         "chat_id": TELEGRAM_CHAT_ID,
         "text": mensaje,
