@@ -469,4 +469,3 @@ if __name__ == "__main__":
     enviar_telegram("🏦 <b>=== ANÁLISIS BINGX SPOT (4H / DIARIO) ===</b>")
     escanear_bingx_spot("4h")
     escanear_bingx_spot("1d")
-~
