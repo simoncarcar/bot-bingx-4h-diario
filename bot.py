@@ -297,7 +297,9 @@ def confirmar_marco_menor(exchange, symbol, timeframe_principal):
         return vr["close"] > vr["ema10"] or vr["sqz_val"] > df_ref.iloc[-3]["sqz_val"]
     except Exception:
         return True
-        def generar_informe_btc(exchange):
+
+        
+def generar_informe_btc(exchange):
     print("Analizando brújula BTC/USDT en 1h, 2h, 3h, 4h y 1d...")
     tfs = ["1h", "2h", "3h", "4h", "1d"]
     lineas_tf = []
