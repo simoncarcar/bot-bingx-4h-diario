@@ -167,13 +167,13 @@ def calcular_indicadores(df):
 
     return df
     def evaluar_senales_spot(df, timeframe="4h"):
-    v = df.iloc[-2]
-    prev = df.iloc[-3]
-    prev2 = df.iloc[-4]
-    precio = v["close"]
+        v = df.iloc[-2]
+        prev = df.iloc[-3]
+        prev2 = df.iloc[-4]
+        precio = v["close"]
 
-    adx_ok = v["adx"] > 18
-    vol_ok = v["rvol"] >= 0.85
+        adx_ok = v["adx"] > 18
+        vol_ok = v["rvol"] >= 0.85
 
     # 1. Tendencia Alcista
     emas_bull = precio > v["ema200"] and v["ema10"] > v["ema30"] > v["ema55"]
