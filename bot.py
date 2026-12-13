@@ -353,7 +353,10 @@ def generar_informe_btc(exchange):
     )
     enviar_telegram(msg_btc)
     return tendencia_4h
+    
     MIS_MONEDAS = ["BTC", "ETH", "NEO", "ADA", "DOT", "XRP", "SOL", "LINK"]
+
+MIS_MONEDAS = ["BTC", "ETH", "NEO", "ADA", "DOT", "XRP", "SOL", "LINK"]
 
 def crear_exchange():
     return ccxt.bingx({
@@ -465,5 +468,6 @@ if __name__ == "__main__":
     except Exception as e:
         print(f"Error general en la ejecución: {e}")
         enviar_telegram(f"⚠️ <b>Error de conexión con BingX Spot:</b> {e}")
+
 
 
