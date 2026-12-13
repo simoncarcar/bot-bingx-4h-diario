@@ -173,7 +173,9 @@ def calcular_indicadores(df):
     df["vwap20"] = (tp * df["volume"]).rolling(window=20).sum() / df["volume"].rolling(window=20).sum()
 
     return df
-    def evaluar_senales_spot(df, timeframe="4h"):
+
+
+def evaluar_senales_spot(df, timeframe="4h"):
     v = df.iloc[-2]
     prev = df.iloc[-3]
     prev2 = df.iloc[-4]
