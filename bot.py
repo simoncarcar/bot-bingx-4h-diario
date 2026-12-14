@@ -286,19 +286,43 @@ def calcular_niveles_operacion(df, senal):
 
 
 def confirmar_marco_menor(exchange, symbol, timeframe_principal):
-    tf_ref = "1h" if timeframe_principal == "4h" else "4h"
+    # 1. Confirmación del marco menor (4H mira 1H | 1D mira 4H)
+    tf_menor = "1h" if timeframe_principal == "4h" else "4h"
     try:
-        ohlcv_ref = obtener_velas_seguro(exchange, symbol, timeframe=tf_ref, limit=220)
-        if not ohlcv_ref or len(ohlcv_ref) < 205:
-            return True
-        df_ref = pd.DataFrame(ohlcv_ref, columns=["timestamp", "open", "high", "low", "close", "volume"])
-        df_ref = calcular_indicadores(df_ref)
-        vr = df_ref.iloc[-2]
-        return vr["close"] > vr["ema10"] or vr["sqz_val"] > df_ref.iloc[-3]["sqz_val"]
+        ohlcv_menor = obtener_velas_seguro(exchange, symbol, timeframe=tf_menor, limit=220)
+        if ohlcv_menor and len(ohlcv_menor) >= 205:
+            df_menor = pd.DataFrame(ohlcv_menor, columns=["timestamp", "open", "high", "low", "close", "volume"])
+            df_menor = calcular_indicadores(df_menor)
+            vr = df_menor.iloc[-2]
+            ok_menor = vr["close"] > vr["ema10"] or vr["sqz_val"] > df_menor.iloc[-3]["sqz_val"]
+            if not ok_menor:
+                return False
     except Exception:
-        return True
+        pass
 
-        
+    # 2. Confirmación del marco mayor (4H mira 1D | 1D mira 1W Semanal)
+    tf_mayor = "1d" if timeframe_principal == "4h" else "1w"
+    limit_mayor = 220 if tf_mayor == "1d" else 60
+    min_velas = 60 if tf_mayor == "1d" else 25
+
+    try:
+        ohlcv_mayor = obtener_velas_seguro(exchange, symbol, timeframe=tf_mayor, limit=limit_mayor)
+        if ohlcv_mayor and len(ohlcv_mayor) >= min_velas:
+            df_mayor = pd.DataFrame(ohlcv_mayor, columns=["timestamp", "open", "high", "low", "close", "volume"])
+            df_mayor = calcular_indicadores(df_mayor)
+            vm = df_mayor.iloc[-2]
+            prev_m = df_mayor.iloc[-3]
+
+            # Marco mayor sano: sobre EMA10 con momentum subiendo, o sobre EMA30/EMA55
+            sobre_ema10_subiendo = vm["close"] > vm["ema10"] and vm["sqz_val"] >= prev_m["sqz_val"]
+            sobre_tendencia = vm["close"] > vm["ema30"] and vm["close"] > vm["ema55"]
+            if not (sobre_ema10_subiendo or sobre_tendencia):
+                return False
+    except Exception:
+        pass
+
+    return True
+     
 def generar_informe_btc(exchange):
     print("Analizando brújula BTC/USDT en 1h, 2h, 3h, 4h y 1d...")
     tfs = ["1h", "2h", "3h", "4h", "1d"]
