@@ -633,20 +633,41 @@ def obtener_top_pares_futuros(exchange):
     tickers = exchange.fetch_tickers()
     pares_volumen = []
     pares_ganadoras = []
-    prefijos_excluir = ("NCSK", "NCCO", "NCFX", "NCID")
-    monedas_estables = ("USDC/USDT", "FDUSD/USDT", "TUSD/USDT", "USDP/USDT", "BUSD/USDT", "DAI/USDT", "EUR/USDT")
+
+    prefijos_excluir = ("NCSK", "NCCO", "NCFX", "NCID", "NCMT", "NCET")
+    no_cripto = {
+        "NASDAQ", "NDX", "US100", "SP500", "SPX", "US500", "US30", "DJI", "DOW",
+        "DAX", "GER40", "UK100", "JP225", "HK50", "CN50", "VIX", "DXY",
+        "XAU", "GOLD", "XAG", "SILVER", "OIL", "USOIL", "UKOIL", "WTI", "BRENT", "NGAS", "COPPER",
+        "EUR", "GBP", "JPY", "AUD", "NZD", "CAD", "CHF", "MXN", "BRL", "TRY", "ZAR", "CNH",
+        "AAPL", "TSLA", "NVDA", "MSFT", "AMZN", "GOOGL", "GOOG", "META", "NFLX", "AMD", "INTC",
+        "COIN", "MSTR", "BABA", "NIO", "SPY", "QQQ", "IWM", "GLD", "SLV"
+    }
 
     for symbol, data in tickers.items():
-        if symbol.startswith(prefijos_excluir) or symbol.startswith(monedas_estables):
+        if not symbol.endswith("/USDT:USDT"):
             continue
+        if symbol.startswith(prefijos_excluir):
+            continue
+
+        base = symbol.split("/")[0].upper()
+        if base in no_cripto or any(base.startswith(p) for p in prefijos_excluir):
+            continue
+
+        # Verificar en la metadata de BingX que sea contrato perpetuo estándar de cripto
+        mercado = exchange.markets.get(symbol, {})
+        info_raw = str(mercado.get("info", "")).upper()
+        if any(tag in info_raw for tag in ("STOCK", "INDEX", "FOREX", "COMMODITY", "ETF", "TRADFI")):
+            continue
+
         vol = data.get("quoteVolume")
         if not vol or float(vol) < 100000:
             continue
-        if symbol.endswith("/USDT:USDT"):
-            pares_volumen.append((symbol, float(vol)))
-            pct = data.get("percentage")
-            if pct is not None:
-                pares_ganadoras.append((symbol, abs(float(pct))))
+
+        pares_volumen.append((symbol, float(vol)))
+        pct = data.get("percentage")
+        if pct is not None:
+            pares_ganadoras.append((symbol, abs(float(pct))))
 
     pares_volumen.sort(key=lambda item: item[1], reverse=True)
     lista_final = [p[0] for p in pares_volumen[:150]]
@@ -662,6 +683,7 @@ def obtener_top_pares_futuros(exchange):
             lista_final.append(simbolo_obj)
 
     return lista_final
+
 
 def escanear_bingx_futuros_1h():
     print("Iniciando escaneo BINGX FUTUROS (1h)...")
