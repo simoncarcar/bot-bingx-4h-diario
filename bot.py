@@ -499,8 +499,7 @@ def escanear_bingx_spot(exchange, top150, timeframe):
                     icono = "🟢"
                     texto_temp = "Diaria (Tiempo estimado de la operación: 7 a 10 días)"
 
-                    
-                    msg = (
+                msg = (
                     f"{encabezado}\n"
                     f"SPOT\n\n"
                     f"{ahora_arg}\n\n"
@@ -510,9 +509,10 @@ def escanear_bingx_spot(exchange, top150, timeframe):
                     f"<b>Precio de entrada sugerido:</b> {formatear_precio(entrada)}\n\n"
                     f"<b>Precio de salida aproximada:</b> {formatear_precio(salida_1)}\n\n"
                     f"<b>Precio de recompra aproximada:</b> {formatear_precio(stop_loss)}\n"
-                    f"──────────────────"
+                    f"────────────────────"
                 )
                 enviar_telegram(msg)
+
                 historial[clave] = datetime.now(timezone.utc).isoformat()
                 alertas_enviadas += 1
                 print(f"[BINGX SPOT] Alerta {senal} enviada: {symbol} ({timeframe})")
