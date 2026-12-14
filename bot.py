@@ -478,19 +478,18 @@ def escanear_bingx_spot(exchange, top150, timeframe):
                 entrada, salida_1, _, stop_loss = calcular_niveles_operacion(df, senal)
                 ahora_arg = datetime.now(TZ_ARG).strftime("%d/%m/%Y · %H:%M h")
 
+                encabezado = "▪️ <b>ACTIVACIÓN DEL INDICADOR</b>"
                 if senal == "REBOTE_CORTO_4H":
-                    encabezado = "▪️ <b>POSIBLE REBOTE CORTO</b>"
                     icono = "🟡"
-                    texto_temp = "4 Horas (Tiempo estimado de la operación: 12 a 36 horas)"
+                    texto_temp = "4 Horas (Tiempo estimado de la operación: 12 a 24 horas)"
                 elif timeframe == "4h":
-                    encabezado = "▪️ <b>ACTIVACIÓN DEL INDICADOR</b>"
                     icono = "🟢"
                     texto_temp = "4 Horas (Tiempo estimado de la operación: 1 a 3 días)"
                 else:
-                    encabezado = "▪️ <b>ACTIVACIÓN DEL INDICADOR</b>"
                     icono = "🟢"
-                    texto_temp = "Diaria (Tiempo estimado de la operación: 7 a 11 días)"
+                    texto_temp = "Diaria (Tiempo estimado de la operación: 7 a 10 días)"
 
+                    
                     msg = (
                     f"{encabezado}\n"
                     f"SPOT\n\n"
