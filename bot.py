@@ -451,7 +451,7 @@ def escanear_bingx_spot(exchange, top150, timeframe):
 
             clave = f"BINGX_SPOT_{timeframe}_{symbol}_{senal}"
             if not ya_alertado(historial, clave, cooldown_min):
-                entrada, salida_1, salida_2, stop_loss = calcular_niveles_operacion(df, senal)
+                entrada, salida_1, _, stop_loss = calcular_niveles_operacion(df, senal)
                 ahora_arg = datetime.now(TZ_ARG).strftime("%d/%m/%Y · %H:%M h")
 
                 if senal == "REBOTE_CORTO_4H":
@@ -467,7 +467,7 @@ def escanear_bingx_spot(exchange, top150, timeframe):
                     icono = "🟢"
                     texto_temp = "Diaria (Tiempo estimado de la operación: 7 a 11 días)"
 
-                msg = (
+                    msg = (
                     f"{encabezado}\n"
                     f"SPOT\n\n"
                     f"{ahora_arg}\n\n"
@@ -475,10 +475,9 @@ def escanear_bingx_spot(exchange, top150, timeframe):
                     f"<b>Temporalidad:</b> {texto_temp}\n"
                     f"────────────────────\n\n"
                     f"<b>Precio de entrada sugerido:</b> {formatear_precio(entrada)}\n\n"
-                    f"<b>Precio de salida 1:</b> {formatear_precio(salida_1)}\n\n"
-                    f"<b>Precio de salida 2:</b> {formatear_precio(salida_2)}\n\n"
-                    f"<b>Precio de Stop Loss:</b> {formatear_precio(stop_loss)}\n"
-                    f"────────────────────"
+                    f"<b>Precio de salida aproximada:</b> {formatear_precio(salida_1)}\n\n"
+                    f"<b>Precio de recompra aproximada:</b> {formatear_precio(stop_loss)}\n"
+                    f"──────────────────"
                 )
                 enviar_telegram(msg)
                 historial[clave] = datetime.now(timezone.utc).isoformat()
@@ -492,6 +491,215 @@ def escanear_bingx_spot(exchange, top150, timeframe):
     guardar_historial(historial)
     print(f"[BINGX SPOT] Escaneo ({timeframe}) finalizado. Alertas enviadas: {alertas_enviadas}")
 
+def evaluar_senales_futuros_1h(df):
+    v = df.iloc[-2]
+    prev = df.iloc[-3]
+    prev2 = df.iloc[-4]
+    precio = v["close"]
+
+    adx_ok = v["adx"] > 18
+    vol_ok = v["rvol"] >= 0.85
+
+    # --- LONG 1: Tendencia Alcista ---
+    emas_bull = precio > v["ema200"] and v["ema10"] > v["ema30"] > v["ema55"]
+    sqz_bull = (
+        v["sqz_val"] > 0
+        and v["sqz_val"] > prev["sqz_val"]
+        and (prev["sqz_on"] or prev["sqz_val"] <= 0 or prev2["sqz_val"] <= 0)
+    )
+    rsi_bull = 45 <= v["rsi"] <= 72
+    if emas_bull and sqz_bull and adx_ok and vol_ok and rsi_bull:
+        return "LONG", "TENDENCIA"
+
+    # --- LONG 2: Retroceso a EMA 10 en Tendencia Alcista ---
+    tendencia_fondo = precio > v["ema55"] and v["ema55"] > v["ema200"]
+    retroceso_ema10 = (prev["low"] <= prev["ema10"] or prev["close"] < prev["ema10"]) and (precio > v["ema10"])
+    inicio_valle_verde = (
+        v["sqz_val"] > 0
+        and v["sqz_val"] > prev["sqz_val"]
+        and (prev["sqz_val"] <= 0 or prev["sqz_val"] <= prev2["sqz_val"])
+    )
+    adx_fuerte_subiendo = v["adx"] > 23 and v["adx"] > prev["adx"]
+    adx_tomando_fuerza = v["adx"] <= 23 and v["adx"] > prev["adx"] and prev["adx"] > prev2["adx"]
+    if tendencia_fondo and retroceso_ema10 and inicio_valle_verde and (adx_fuerte_subiendo or adx_tomando_fuerza) and vol_ok:
+        return "LONG", "PULLBACK_EMA10"
+
+    # --- LONG 3: Rebote en Tendencia Bajista ---
+    contexto_bajista = precio < v["ema55"] and v["ema55"] < v["ema200"]
+    altos_mas_altos = v["high"] > prev["high"] and prev["high"] > prev2["high"]
+    sube_a_ema10 = precio > v["ema10"] and (prev["close"] <= prev["ema10"] or prev2["close"] <= prev2["ema10"])
+    valle_verde_activo = v["sqz_val"] > 0 and v["sqz_val"] > prev["sqz_val"]
+    adx_sin_fuerza = v["adx"] < 23 or v["adx"] < prev["adx"]
+    if contexto_bajista and altos_mas_altos and sube_a_ema10 and valle_verde_activo and adx_sin_fuerza and vol_ok:
+        return "LONG", "REBOTE_BAJISTA"
+
+    # --- SHORT 1: Tendencia Bajista ---
+    emas_bear = precio < v["ema200"] and v["ema10"] < v["ema30"] < v["ema55"]
+    sqz_bear = (
+        v["sqz_val"] < 0
+        and v["sqz_val"] < prev["sqz_val"]
+        and (prev["sqz_on"] or prev["sqz_val"] >= 0 or prev2["sqz_val"] >= 0)
+    )
+    rsi_bear = 28 <= v["rsi"] <= 55
+    if emas_bear and sqz_bear and adx_ok and vol_ok and rsi_bear:
+        return "SHORT", "TENDENCIA_BEAR"
+
+    # --- SHORT 2: Retroceso al alza a EMA 10 en Tendencia Bajista ---
+    tendencia_fondo_bear = precio < v["ema55"] and v["ema55"] < v["ema200"]
+    retroceso_ema10_bear = (prev["high"] >= prev["ema10"] or prev["close"] > prev["ema10"]) and (precio < v["ema10"])
+    inicio_valle_rojo = (
+        v["sqz_val"] < 0
+        and v["sqz_val"] < prev["sqz_val"]
+        and (prev["sqz_val"] >= 0 or prev["sqz_val"] >= prev2["sqz_val"])
+    )
+    if tendencia_fondo_bear and retroceso_ema10_bear and inicio_valle_rojo and (adx_fuerte_subiendo or adx_tomando_fuerza) and vol_ok:
+        return "SHORT", "PULLBACK_EMA10_BEAR"
+
+    return None, None
+
+def calcular_niveles_futuros(df, direccion, tipo):
+    sub = df.iloc[:-1].tail(30)
+    v = sub.iloc[-1]
+    precio = v["close"]
+    atr = v["atr"]
+
+    if direccion == "LONG":
+        entrada, salida_1, salida_2, stop_loss = calcular_niveles_operacion(df, tipo)
+        return entrada, salida_1, salida_2, stop_loss
+    else:
+        min_reciente = sub["low"].min()
+        liq_short_100x = min_reciente * 1.01
+        if liq_short_100x > precio and (liq_short_100x - precio) / precio <= 0.012:
+            entrada = (precio + liq_short_100x) / 2
+        else:
+            entrada = precio
+
+        salida_1 = entrada - (atr * 1.8)
+        salida_2 = entrada - (atr * 3.2)
+        stop_loss = max(entrada + (atr * 1.4), v["ema30"] * 1.005)
+        if stop_loss <= entrada:
+            stop_loss = entrada + (atr * 1.2)
+        return entrada, salida_1, salida_2, stop_loss
+
+def confirmar_15m_futuros(exchange, symbol, direccion):
+    try:
+        ohlcv_15m = obtener_velas_seguro(exchange, symbol, timeframe="15m", limit=220)
+        if not ohlcv_15m or len(ohlcv_15m) < 205:
+            return True
+        df_15m = pd.DataFrame(ohlcv_15m, columns=["timestamp", "open", "high", "low", "close", "volume"])
+        df_15m = calcular_indicadores(df_15m)
+        vr = df_15m.iloc[-2]
+        prev_r = df_15m.iloc[-3]
+        if direccion == "LONG":
+            return vr["close"] > vr["ema10"] or vr["sqz_val"] > prev_r["sqz_val"]
+        else:
+            return vr["close"] < vr["ema10"] or vr["sqz_val"] < prev_r["sqz_val"]
+    except Exception:
+        return True
+
+def crear_exchange_futuros():
+    ex = ccxt.bingx({
+        "enableRateLimit": True,
+        "options": {"defaultType": "swap"},
+    })
+    ex.load_markets()
+    return ex
+
+def obtener_top_pares_futuros(exchange):
+    tickers = exchange.fetch_tickers()
+    pares_volumen = []
+    pares_ganadoras = []
+    prefijos_excluir = ("NCSK", "NCCO", "NCFX", "NCID")
+    monedas_estables = ("USDC/USDT", "FDUSD/USDT", "TUSD/USDT", "USDP/USDT", "BUSD/USDT", "DAI/USDT", "EUR/USDT")
+
+    for symbol, data in tickers.items():
+        if symbol.startswith(prefijos_excluir) or symbol.startswith(monedas_estables):
+            continue
+        vol = data.get("quoteVolume")
+        if not vol or float(vol) < 100000:
+            continue
+        if symbol.endswith("/USDT:USDT"):
+            pares_volumen.append((symbol, float(vol)))
+            pct = data.get("percentage")
+            if pct is not None:
+                pares_ganadoras.append((symbol, abs(float(pct))))
+
+    pares_volumen.sort(key=lambda item: item[1], reverse=True)
+    lista_final = [p[0] for p in pares_volumen[:150]]
+
+    pares_ganadoras.sort(key=lambda item: item[1], reverse=True)
+    for sym, _ in pares_ganadoras[:30]:
+        if sym not in lista_final:
+            lista_final.append(sym)
+
+    for moneda in MIS_MONEDAS:
+        simbolo_obj = f"{moneda}/USDT:USDT"
+        if simbolo_obj in tickers and simbolo_obj not in lista_final:
+            lista_final.append(simbolo_obj)
+
+    return lista_final
+
+def escanear_bingx_futuros_1h():
+    print("Iniciando escaneo BINGX FUTUROS (1h)...")
+    try:
+        ex_fut = crear_exchange_futuros()
+        top_fut = obtener_top_pares_futuros(ex_fut)
+    except Exception as e:
+        print(f"Error conectando a BingX Futuros: {e}")
+        return
+
+    historial = cargar_historial()
+    alertas_enviadas = 0
+
+    for symbol in top_fut:
+        try:
+            ohlcv = obtener_velas_seguro(ex_fut, symbol, timeframe="1h", limit=230)
+            if not ohlcv or len(ohlcv) < 210:
+                continue
+
+            df = pd.DataFrame(ohlcv, columns=["timestamp", "open", "high", "low", "close", "volume"])
+            df = calcular_indicadores(df)
+
+            direccion, tipo = evaluar_senales_futuros_1h(df)
+            if not direccion:
+                time.sleep(0.25)
+                continue
+
+            if not confirmar_15m_futuros(ex_fut, symbol, direccion):
+                time.sleep(0.25)
+                continue
+
+            par_limpio = symbol.replace(":USDT", "")
+            clave = f"BINGX_FUTUROS_1h_{par_limpio}_{direccion}_{tipo}"
+
+            if not ya_alertado(historial, clave, 60):
+                entrada, salida_1, _, stop_loss = calcular_niveles_futuros(df, direccion, tipo)
+                ahora_arg = datetime.now(TZ_ARG).strftime("%d/%m/%Y · %H:%M h")
+                icono = "🟢" if direccion == "LONG" else "🔴"
+
+                msg = (
+                    f"▪️ <b>ACTIVACIÓN DEL INDICADOR</b>\n"
+                    f"FUTUROS · {direccion}\n\n"
+                    f"{ahora_arg}\n\n"
+                    f"{icono} <b>Activo:</b> {par_limpio}\n\n"
+                    f"<b>Temporalidad:</b> 1 Hora (Tiempo estimado de la operación: 4 a 12 horas)\n"
+                    f"────────────────────\n\n"
+                    f"<b>Precio de entrada sugerido:</b> {formatear_precio(entrada)}\n\n"
+                    f"<b>Precio de salida aproximada:</b> {formatear_precio(salida_1)}\n\n"
+                    f"<b>Precio de Stop Loss:</b> {formatear_precio(stop_loss)}\n"
+                    f"────────────────────"
+                )
+                enviar_telegram(msg)
+                historial[clave] = datetime.now(timezone.utc).isoformat()
+                alertas_enviadas += 1
+                print(f"[BINGX FUTUROS 1H] Alerta {direccion} ({tipo}) enviada: {par_limpio}")
+
+            time.sleep(0.25)
+        except Exception as e:
+            print(f"[BINGX FUTUROS 1H] Error analizando {symbol}: {e}")
+
+    guardar_historial(historial)
+    print(f"[BINGX FUTUROS 1H] Escaneo finalizado. Alertas enviadas: {alertas_enviadas}")
 
 if __name__ == "__main__":
     try:
@@ -500,6 +708,10 @@ if __name__ == "__main__":
         lista_top150 = obtener_top_pares(ex)
         escanear_bingx_spot(ex, lista_top150, "4h")
         escanear_bingx_spot(ex, lista_top150, "1d")
+        escanear_bingx_futuros_1h()
     except Exception as e:
         print(f"Error general en la ejecución: {e}")
-        enviar_telegram(f"⚠️ <b>Error de conexión con BingX Spot:</b> {e}")
+        enviar_telegram(f"⚠️ <b>Error de conexión con BingX:</b> {e}")
+
+
+
