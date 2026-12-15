@@ -399,7 +399,7 @@ def generar_informe_btc(exchange):
     return tendencia_4h
 
 
-MIS_MONEDAS = ["BTC", "ETH", "NEO", "ADA", "DOT", "XRP", "SOL", "LINK"]
+MIS_MONEDAS = ["BTC", "ETH", "NEO", "ADA", "DOT", "XRP", "SOL", "OPENEDEN", "LINK", "PAXG", "XAUT"]
 
 
 def crear_exchange():
@@ -524,8 +524,99 @@ def escanear_bingx_spot(exchange, top150, timeframe):
     guardar_historial(historial)
     print(f"[BINGX SPOT] Escaneo ({timeframe}) finalizado. Alertas enviadas: {alertas_enviadas}")
 
-
     return alertas_enviadas
+
+def escanear_commodities_bingx(timeframe):
+    cooldown_map = {"4h": 240, "1d": 1440}
+    cooldown_min = cooldown_map.get(timeframe, 240)
+    historial = cargar_historial()
+    alertas_enviadas = 0
+
+    try:
+        ex_comm = ccxt.bingx({
+            "enableRateLimit": True,
+            "options": {"defaultType": "swap"},
+        })
+        markets = ex_comm.load_markets()
+    except Exception as e:
+        print(f"Error cargando commodities BingX: {e}")
+        return 0
+
+    # Detecta automáticamente los símbolos activos de Oro, Plata y Petróleo (WTI/Brent) en BingX
+    objetivos = {}
+    for sym in markets:
+        s_up = sym.upper()
+        if not s_up.endswith(":USDT"):
+            continue
+        if ("GOLD" in s_up or "XAU" in s_up) and "ORO" not in objetivos:
+            objetivos["ORO"] = sym
+        elif ("SILVER" in s_up or "XAG" in s_up) and "PLATA" not in objetivos:
+            objetivos["PLATA"] = sym
+        elif ("WTI" in s_up or "USOIL" in s_up or "OILWTI" in s_up) and "PETRÓLEO WTI" not in objetivos:
+            objetivos["PETRÓLEO WTI"] = sym
+        elif ("BRENT" in s_up or "UKOIL" in s_up) and "PETRÓLEO BRENT" not in objetivos:
+            objetivos["PETRÓLEO BRENT"] = sym
+
+    print(f"Escaneando Commodities ({timeframe}): {list(objetivos.keys())}...")
+
+    for nombre_limpio, symbol in objetivos.items():
+        try:
+            ohlcv = obtener_velas_seguro(ex_comm, symbol, timeframe=timeframe, limit=230)
+            if not ohlcv or len(ohlcv) < 210:
+                continue
+
+            df = pd.DataFrame(ohlcv, columns=["timestamp", "open", "high", "low", "close", "volume"])
+            df = calcular_indicadores(df)
+
+            senal = evaluar_senales_spot(df, timeframe=timeframe)
+            if not senal:
+                time.sleep(0.25)
+                continue
+
+            if not confirmar_marco_menor(ex_comm, symbol, timeframe):
+                time.sleep(0.25)
+                continue
+
+            clave = f"BINGX_COMM_{timeframe}_{nombre_limpio}_{senal}"
+            if not ya_alertado(historial, clave, cooldown_min):
+                entrada, salida_1, _, recompra = calcular_niveles_operacion(df, senal)
+                ahora_arg = datetime.now(TZ_ARG).strftime("%d/%m/%Y · %H:%M h")
+
+                encabezado = "▪️ <b>ACTIVACIÓN DEL INDICADOR</b>"
+                if senal == "REBOTE_CORTO_4H":
+                    icono = "🟡"
+                    texto_temp = "4 Horas (Tiempo estimado de la operación: 12 a 24 horas)"
+                elif timeframe == "4h":
+                    icono = "🟢"
+                    texto_temp = "4 Horas (Tiempo estimado de la operación: 1 a 3 días)"
+                else:
+                    icono = "🟢"
+                    texto_temp = "Diaria (Tiempo estimado de la operación: 7 a 10 días)"
+
+                msg = (
+                    f"{encabezado}\n"
+                    f"COMMODITIES\n\n"
+                    f"{ahora_arg}\n\n"
+                    f"{icono} <b>Activo:</b> {nombre_limpio}\n\n"
+                    f"<b>Temporalidad:</b> {texto_temp}\n"
+                    f"────────────────────\n\n"
+                    f"<b>Precio de entrada sugerido:</b> {formatear_precio(entrada)}\n\n"
+                    f"<b>Precio de salida aproximada:</b> {formatear_precio(salida_1)}\n\n"
+                    f"<b>Precio de recompra aproximada:</b> {formatear_precio(recompra)}\n"
+                    f"────────────────────"
+                )
+                enviar_telegram(msg)
+                historial[clave] = datetime.now(timezone.utc).isoformat()
+                alertas_enviadas += 1
+                print(f"[BINGX COMMODITIES] Alerta {senal} enviada: {nombre_limpio} ({timeframe})")
+
+            time.sleep(0.25)
+        except Exception as e:
+            print(f"[BINGX COMMODITIES] Error analizando {nombre_limpio}: {e}")
+
+    guardar_historial(historial)
+    return alertas_enviadas
+
 
 if __name__ == "__main__":
     try:
@@ -533,12 +624,13 @@ if __name__ == "__main__":
         lista_top150 = obtener_top_pares(ex)
         total_4h = escanear_bingx_spot(ex, lista_top150, "4h")
         total_1d = escanear_bingx_spot(ex, lista_top150, "1d")
+        comm_4h = escanear_commodities_bingx("4h")
+        comm_1d = escanear_commodities_bingx("1d")
 
-        if (total_4h + total_1d) > 0:
+        if (total_4h + total_1d + comm_4h + comm_1d) > 0:
             generar_informe_btc(ex)
     except Exception as e:
         print(f"Error general en la ejecución: {e}")
-
-
+        
 
 
