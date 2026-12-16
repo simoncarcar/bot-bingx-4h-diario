@@ -100,10 +100,13 @@ def obtener_velas_seguro(exchange, symbol, timeframe, limit=230, intentos=3):
                 return df_3h[["timestamp", "open", "high", "low", "close", "volume"]].values.tolist()
             return exchange.fetch_ohlcv(symbol, timeframe=timeframe, limit=limit)
         except Exception as e:
+            if "109415" in str(e):
+                raise e
             if intento < intentos - 1:
                 time.sleep(2.0)
             else:
                 raise e
+
 
 
 def calcular_indicadores(df):
@@ -558,6 +561,7 @@ def revisar_seguimiento_operaciones(ex_spot):
             + "\n".join(lineas_resumen)
         )
         enviar_telegram(msg_seg)
+        
 def escanear_bingx_spot(exchange, top150, timeframe):
     cooldown_map = {"4h": 240, "1d": 1440}
     cooldown_min = cooldown_map.get(timeframe, 240)
@@ -621,7 +625,7 @@ def escanear_bingx_spot(exchange, top150, timeframe):
     return alertas_enviadas
 
 def escanear_tradfi_bingx(timeframe):
-    """Escanea Commodities (Oro, Plata, Petróleo) y Acciones de EE.UU. listadas en BingX."""
+    """Escanea Commodities (Oro, Plata, Petróleo) y las Top 50 Acciones más operadas en BingX."""
     cooldown_map = {"4h": 240, "1d": 1440}
     cooldown_min = cooldown_map.get(timeframe, 240)
     historial = cargar_historial()
@@ -633,16 +637,14 @@ def escanear_tradfi_bingx(timeframe):
             "options": {"defaultType": "swap"},
         })
         markets = ex_swap.load_markets()
+        tickers = ex_swap.fetch_tickers()
     except Exception as e:
         print(f"Error cargando TradFi BingX: {e}")
         return 0
 
-    acciones_conocidas = {
-        "AAPL", "TSLA", "NVDA", "MSFT", "AMZN", "GOOGL", "GOOG", "META", "NFLX",
-        "AMD", "INTC", "COIN", "MSTR", "BABA", "NIO", "PLTR", "PYPL", "DIS", "BA"
-    }
-    objetivos = []  # (tipo_mercado, nombre_limpio, symbol)
+    objetivos = []
     vistos = set()
+    acciones_con_vol = []
 
     for sym in markets:
         s_up = sym.upper()
@@ -662,11 +664,17 @@ def escanear_tradfi_bingx(timeframe):
         elif ("BRENT" in base or "UKOIL" in base) and "PETRÓLEO BRENT" not in vistos:
             objetivos.append(("COMMODITIES", "PETRÓLEO BRENT", sym))
             vistos.add("PETRÓLEO BRENT")
-        elif base.startswith("NCSK") or base in acciones_conocidas:
+        elif base.startswith("NCSK"):
             nombre_acc = base.replace("NCSK", "").replace("2USD", "").replace("USD", "")
-            if nombre_acc and nombre_acc not in vistos:
-                objetivos.append(("ACCIONES", nombre_acc, sym))
-                vistos.add(nombre_acc)
+            vol = float(tickers.get(sym, {}).get("quoteVolume") or 0)
+            if nombre_acc and vol > 0:
+                acciones_con_vol.append((vol, nombre_acc, sym))
+
+    acciones_con_vol.sort(key=lambda item: item[0], reverse=True)
+    for _, nombre_acc, sym in acciones_con_vol[:50]:
+        if nombre_acc not in vistos:
+            objetivos.append(("ACCIONES", nombre_acc, sym))
+            vistos.add(nombre_acc)
 
     for tipo_mercado, nombre_limpio, symbol in objetivos:
         try:
@@ -718,7 +726,8 @@ def escanear_tradfi_bingx(timeframe):
 
             time.sleep(0.25)
         except Exception as e:
-            print(f"[BINGX {tipo_mercado}] Error analizando {nombre_limpio}: {e}")
+            if "109415" not in str(e):
+                print(f"[BINGX {tipo_mercado}] Error analizando {nombre_limpio}: {e}")
 
     guardar_historial(historial)
     return alertas_enviadas
