@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name "Bot Scanner"
           git config user.email "actions@github.com"
-          git add historial_alertas.json || true
+          git add historial_alertas.json operaciones_activas.json || true
           git commit -m "Actualizar historial" || exit 0
           git pull --rebase
           git push
