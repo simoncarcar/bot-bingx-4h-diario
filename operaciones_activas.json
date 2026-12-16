@@ -11,5 +11,18 @@
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-16T13:25:15.738915+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "NCSKPLTR2USD/USDT:USDT",
+    "nombre_mostrar": "PLTR",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "PULLBACK_EMA10",
+    "entrada": 182.79109999999997,
+    "salida": 188.00572142476128,
+    "recompra": 178.73528333629673,
+    "tipo_mercado": "ACCIONES",
+    "fecha_inicio": "2026-12-16T21:03:52.143430+00:00",
+    "horas_duracion": 72
   }
 ]
