@@ -216,20 +216,7 @@ def evaluar_senales_spot(df, timeframe="4h"):
     adx_sin_fuerza = v["adx"] < 23 or v["adx"] < prev["adx"]
     if contexto_bajista and altos_mas_altos and sube_a_ema10 and valle_verde_activo and adx_sin_fuerza and vol_ok:
         return "REBOTE_BAJISTA"
-
-    # 4. Posible Rebote Corto en 4H
-    if timeframe == "4h":
-        debajo_emas = precio < v["ema30"] and precio < v["ema55"]
-        giro_valle_rojo = (
-            v["sqz_val"] < 0
-            and v["sqz_val"] > prev["sqz_val"]
-            and prev["sqz_val"] > prev2["sqz_val"]
-        )
-        rsi_sobreventa = 24 <= v["rsi"] <= 43 and v["rsi"] > prev["rsi"]
-        vela_reaccion = precio > prev["close"] and v["rvol"] >= 1.0
-        if debajo_emas and giro_valle_rojo and rsi_sobreventa and vela_reaccion:
-            return "REBOTE_CORTO_4H"
-
+        
     return None
 
 
@@ -426,6 +413,151 @@ def obtener_top_pares(exchange):
     return lista_final
 
 
+OPERACIONES_FILE = "operaciones_activas.json"
+
+def cargar_operaciones():
+    if os.path.exists(OPERACIONES_FILE):
+        try:
+            with open(OPERACIONES_FILE, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            return []
+    return []
+
+def guardar_operaciones(ops):
+    with open(OPERACIONES_FILE, "w", encoding="utf-8") as f:
+        json.dump(ops, f, indent=2)
+
+def registrar_operacion(symbol, timeframe, senal, entrada, salida, recompra, tipo_mercado="SPOT", nombre_mostrar=None):
+    ops = cargar_operaciones()
+    for op in ops:
+        if op["symbol"] == symbol and op["timeframe"] == timeframe:
+            return
+
+    horas_duracion = 72 if timeframe == "4h" else 240
+    etiqueta_tf = "4H" if timeframe == "4h" else "Diaria"
+
+    ops.append({
+        "symbol": symbol,
+        "nombre_mostrar": nombre_mostrar or symbol,
+        "timeframe": timeframe,
+        "etiqueta_tf": etiqueta_tf,
+        "senal": senal,
+        "entrada": float(entrada),
+        "salida": float(salida),
+        "recompra": float(recompra),
+        "tipo_mercado": tipo_mercado,
+        "fecha_inicio": datetime.now(timezone.utc).isoformat(),
+        "horas_duracion": horas_duracion,
+    })
+    guardar_operaciones(ops)
+
+def revisar_seguimiento_operaciones(ex_spot):
+    ops = cargar_operaciones()
+    if not ops:
+        return
+
+    ahora_utc = datetime.now(timezone.utc)
+    ahora_arg = datetime.now(TZ_ARG).strftime("%d/%m · %H:%M h")
+    lineas_resumen = []
+    ops_restantes = []
+
+    ex_swap = None
+    if any(op.get("tipo_mercado") in ("COMMODITIES", "ACCIONES") for op in ops):
+        try:
+            ex_swap = ccxt.bingx({"enableRateLimit": True, "options": {"defaultType": "swap"}})
+            ex_swap.load_markets()
+        except Exception:
+            pass
+
+    for op in ops:
+        symbol = op["symbol"]
+        nombre_mostrar = op.get("nombre_mostrar", symbol)
+        tf = op["timeframe"]
+        etiqueta_tf = op.get("etiqueta_tf", tf.upper())
+        entrada = op["entrada"]
+        salida = op["salida"]
+        recompra = op["recompra"]
+        fecha_inicio = datetime.fromisoformat(op["fecha_inicio"])
+        horas_duracion = op["horas_duracion"]
+        tipo_mercado = op.get("tipo_mercado", "SPOT")
+
+        ex_usar = ex_swap if (tipo_mercado in ("COMMODITIES", "ACCIONES") and ex_swap) else ex_spot
+        if not ex_usar:
+            ops_restantes.append(op)
+            continue
+
+        try:
+            ohlcv = obtener_velas_seguro(ex_usar, symbol, timeframe=tf, limit=220)
+            if not ohlcv or len(ohlcv) < 60:
+                ops_restantes.append(op)
+                continue
+
+            df = pd.DataFrame(ohlcv, columns=["timestamp", "open", "high", "low", "close", "volume"])
+            df = calcular_indicadores(df)
+            precio_actual = float(df["close"].iloc[-1])
+            vela_cerrada = df.iloc[-2]
+            prev_vela = df.iloc[-3]
+
+            pct = ((precio_actual - entrada) / entrada) * 100
+            signo = "+" if pct >= 0 else ""
+            pct_txt = f"{signo}{pct:.1f}%".replace(".", ",")
+
+            horas_transcurridas = (ahora_utc - fecha_inicio).total_seconds() / 3600.0
+            horas_restantes = max(0, horas_duracion - horas_transcurridas)
+
+            if precio_actual >= salida or df["high"].iloc[-2] >= salida:
+                lineas_resumen.append(
+                    f"• <b>{nombre_mostrar}</b> ({etiqueta_tf}): {pct_txt} | 🎯 Objetivo alcanzado (Cerrada)"
+                )
+                continue
+
+            if horas_transcurridas >= horas_duracion:
+                plazo_lbl = "3d" if horas_duracion == 72 else "10d"
+                lineas_resumen.append(
+                    f"• <b>{nombre_mostrar}</b> ({etiqueta_tf}): {pct_txt} | ⏱️ Plazo {plazo_lbl} cumplido (Cerrada)"
+                )
+                continue
+
+            perdio_ema30 = vela_cerrada["close"] < vela_cerrada["ema30"] and vela_cerrada["close"] < vela_cerrada["ema10"]
+            sqz_rojo_fuerte = vela_cerrada["sqz_val"] < 0 and vela_cerrada["sqz_val"] < prev_vela["sqz_val"]
+            rsi_debil = vela_cerrada["rsi"] < 42
+
+            if (perdio_ema30 and sqz_rojo_fuerte) or (perdio_ema30 and rsi_debil):
+                lineas_resumen.append(
+                    f"• <b>{nombre_mostrar}</b> ({etiqueta_tf}): {pct_txt} | ⚠️ Perdió fuerza -> Sugerencia: salir antes"
+                )
+                continue
+
+            if precio_actual <= recompra:
+                lineas_resumen.append(
+                    f"• <b>{nombre_mostrar}</b> ({etiqueta_tf}): {pct_txt} | 🔄 En zona de recompra ({formatear_precio(recompra)})"
+                )
+                ops_restantes.append(op)
+                continue
+
+            if horas_restantes >= 24:
+                tiempo_rest_txt = f"Quedan {int(round(horas_restantes / 24))}d"
+            else:
+                tiempo_rest_txt = f"Quedan {int(max(1, round(horas_restantes)))}h"
+
+            lineas_resumen.append(
+                f"• <b>{nombre_mostrar}</b> ({etiqueta_tf}): {pct_txt} | 🟢 Sigue en curso ({tiempo_rest_txt})"
+            )
+            ops_restantes.append(op)
+            time.sleep(0.2)
+        except Exception as e:
+            print(f"Error revisando seguimiento de {symbol}: {e}")
+            ops_restantes.append(op)
+
+    guardar_operaciones(ops_restantes)
+
+    if lineas_resumen:
+        msg_seg = (
+            f"📋 <b>SEGUIMIENTO DE POSIBLES COMPRAS</b> ({ahora_arg})\n\n"
+            + "\n".join(lineas_resumen)
+        )
+        enviar_telegram(msg_seg)
 def escanear_bingx_spot(exchange, top150, timeframe):
     cooldown_map = {"4h": 240, "1d": 1440}
     cooldown_min = cooldown_map.get(timeframe, 240)
@@ -456,23 +588,17 @@ def escanear_bingx_spot(exchange, top150, timeframe):
             if not ya_alertado(historial, clave, cooldown_min):
                 entrada, salida_1, _, stop_loss = calcular_niveles_operacion(df, senal)
                 ahora_arg = datetime.now(TZ_ARG).strftime("%d/%m/%Y · %H:%M h")
-
-                encabezado = "▪️ <b>ACTIVACIÓN DEL INDICADOR</b>"
-                if senal == "REBOTE_CORTO_4H":
-                    icono = "🟡"
-                    texto_temp = "4 Horas (Tiempo estimado de la operación: 12 a 24 horas)"
-                elif timeframe == "4h":
-                    icono = "🟢"
-                    texto_temp = "4 Horas (Tiempo estimado de la operación: 1 a 3 días)"
-                else:
-                    icono = "🟢"
-                    texto_temp = "Diaria (Tiempo estimado de la operación: 7 a 10 días)"
+                texto_temp = (
+                    "4 Horas (Tiempo estimado de la operación: 1 a 3 días)"
+                    if timeframe == "4h"
+                    else "Diaria (Tiempo estimado de la operación: 7 a 10 días)"
+                )
 
                 msg = (
-                    f"{encabezado}\n"
+                    f"▪️ <b>ACTIVACIÓN DEL INDICADOR</b>\n"
                     f"SPOT\n\n"
                     f"{ahora_arg}\n\n"
-                    f"{icono} <b>Activo:</b> {symbol}\n\n"
+                    f"🟢 <b>Activo:</b> {symbol}\n\n"
                     f"<b>Temporalidad:</b> {texto_temp}\n"
                     f"────────────────────\n\n"
                     f"<b>Precio de entrada sugerido:</b> {formatear_precio(entrada)}\n\n"
@@ -481,7 +607,7 @@ def escanear_bingx_spot(exchange, top150, timeframe):
                     f"────────────────────"
                 )
                 enviar_telegram(msg)
-
+                registrar_operacion(symbol, timeframe, senal, entrada, salida_1, stop_loss, tipo_mercado="SPOT")
                 historial[clave] = datetime.now(timezone.utc).isoformat()
                 alertas_enviadas += 1
                 print(f"[BINGX SPOT] Alerta {senal} enviada: {symbol} ({timeframe})")
@@ -492,45 +618,59 @@ def escanear_bingx_spot(exchange, top150, timeframe):
 
     guardar_historial(historial)
     print(f"[BINGX SPOT] Escaneo ({timeframe}) finalizado. Alertas enviadas: {alertas_enviadas}")
-
     return alertas_enviadas
 
-def escanear_commodities_bingx(timeframe):
+def escanear_tradfi_bingx(timeframe):
+    """Escanea Commodities (Oro, Plata, Petróleo) y Acciones de EE.UU. listadas en BingX."""
     cooldown_map = {"4h": 240, "1d": 1440}
     cooldown_min = cooldown_map.get(timeframe, 240)
     historial = cargar_historial()
     alertas_enviadas = 0
 
     try:
-        ex_comm = ccxt.bingx({
+        ex_swap = ccxt.bingx({
             "enableRateLimit": True,
             "options": {"defaultType": "swap"},
         })
-        markets = ex_comm.load_markets()
+        markets = ex_swap.load_markets()
     except Exception as e:
-        print(f"Error cargando commodities BingX: {e}")
+        print(f"Error cargando TradFi BingX: {e}")
         return 0
 
-    # Detecta automáticamente los símbolos activos de Oro, Plata y Petróleo (WTI/Brent) en BingX
-    objetivos = {}
+    acciones_conocidas = {
+        "AAPL", "TSLA", "NVDA", "MSFT", "AMZN", "GOOGL", "GOOG", "META", "NFLX",
+        "AMD", "INTC", "COIN", "MSTR", "BABA", "NIO", "PLTR", "PYPL", "DIS", "BA"
+    }
+    objetivos = []  # (tipo_mercado, nombre_limpio, symbol)
+    vistos = set()
+
     for sym in markets:
         s_up = sym.upper()
         if not s_up.endswith(":USDT"):
             continue
-        if ("GOLD" in s_up or "XAU" in s_up) and "ORO" not in objetivos:
-            objetivos["ORO"] = sym
-        elif ("SILVER" in s_up or "XAG" in s_up) and "PLATA" not in objetivos:
-            objetivos["PLATA"] = sym
-        elif ("WTI" in s_up or "USOIL" in s_up or "OILWTI" in s_up) and "PETRÓLEO WTI" not in objetivos:
-            objetivos["PETRÓLEO WTI"] = sym
-        elif ("BRENT" in s_up or "UKOIL" in s_up) and "PETRÓLEO BRENT" not in objetivos:
-            objetivos["PETRÓLEO BRENT"] = sym
+        base = s_up.split("/")[0]
 
-    print(f"Escaneando Commodities ({timeframe}): {list(objetivos.keys())}...")
+        if ("GOLD" in base or "XAU" in base) and "ORO" not in vistos:
+            objetivos.append(("COMMODITIES", "ORO", sym))
+            vistos.add("ORO")
+        elif ("SILVER" in base or "XAG" in base) and "PLATA" not in vistos:
+            objetivos.append(("COMMODITIES", "PLATA", sym))
+            vistos.add("PLATA")
+        elif ("WTI" in base or "USOIL" in base or "OILWTI" in base) and "PETRÓLEO WTI" not in vistos:
+            objetivos.append(("COMMODITIES", "PETRÓLEO WTI", sym))
+            vistos.add("PETRÓLEO WTI")
+        elif ("BRENT" in base or "UKOIL" in base) and "PETRÓLEO BRENT" not in vistos:
+            objetivos.append(("COMMODITIES", "PETRÓLEO BRENT", sym))
+            vistos.add("PETRÓLEO BRENT")
+        elif base.startswith("NCSK") or base in acciones_conocidas:
+            nombre_acc = base.replace("NCSK", "").replace("2USD", "").replace("USD", "")
+            if nombre_acc and nombre_acc not in vistos:
+                objetivos.append(("ACCIONES", nombre_acc, sym))
+                vistos.add(nombre_acc)
 
-    for nombre_limpio, symbol in objetivos.items():
+    for tipo_mercado, nombre_limpio, symbol in objetivos:
         try:
-            ohlcv = obtener_velas_seguro(ex_comm, symbol, timeframe=timeframe, limit=230)
+            ohlcv = obtener_velas_seguro(ex_swap, symbol, timeframe=timeframe, limit=230)
             if not ohlcv or len(ohlcv) < 210:
                 continue
 
@@ -542,64 +682,58 @@ def escanear_commodities_bingx(timeframe):
                 time.sleep(0.25)
                 continue
 
-            if not confirmar_marco_menor(ex_comm, symbol, timeframe):
+            if not confirmar_marco_menor(ex_swap, symbol, timeframe):
                 time.sleep(0.25)
                 continue
 
-            clave = f"BINGX_COMM_{timeframe}_{nombre_limpio}_{senal}"
+            clave = f"BINGX_{tipo_mercado}_{timeframe}_{nombre_limpio}_{senal}"
             if not ya_alertado(historial, clave, cooldown_min):
-                entrada, salida_1, _, recompra = calcular_niveles_operacion(df, senal)
+                entrada, salida_1, _, stop_loss = calcular_niveles_operacion(df, senal)
                 ahora_arg = datetime.now(TZ_ARG).strftime("%d/%m/%Y · %H:%M h")
-
-                encabezado = "▪️ <b>ACTIVACIÓN DEL INDICADOR</b>"
-                if senal == "REBOTE_CORTO_4H":
-                    icono = "🟡"
-                    texto_temp = "4 Horas (Tiempo estimado de la operación: 12 a 24 horas)"
-                elif timeframe == "4h":
-                    icono = "🟢"
-                    texto_temp = "4 Horas (Tiempo estimado de la operación: 1 a 3 días)"
-                else:
-                    icono = "🟢"
-                    texto_temp = "Diaria (Tiempo estimado de la operación: 7 a 10 días)"
+                texto_temp = (
+                    "4 Horas (Tiempo estimado de la operación: 1 a 3 días)"
+                    if timeframe == "4h"
+                    else "Diaria (Tiempo estimado de la operación: 7 a 10 días)"
+                )
 
                 msg = (
-                    f"{encabezado}\n"
-                    f"COMMODITIES\n\n"
+                    f"▪️ <b>ACTIVACIÓN DEL INDICADOR</b>\n"
+                    f"{tipo_mercado}\n\n"
                     f"{ahora_arg}\n\n"
-                    f"{icono} <b>Activo:</b> {nombre_limpio}\n\n"
+                    f"🟢 <b>Activo:</b> {nombre_limpio}\n\n"
                     f"<b>Temporalidad:</b> {texto_temp}\n"
                     f"────────────────────\n\n"
                     f"<b>Precio de entrada sugerido:</b> {formatear_precio(entrada)}\n\n"
                     f"<b>Precio de salida aproximada:</b> {formatear_precio(salida_1)}\n\n"
-                    f"<b>Precio de recompra aproximada:</b> {formatear_precio(recompra)}\n"
+                    f"<b>Precio de recompra aproximada:</b> {formatear_precio(stop_loss)}\n"
                     f"────────────────────"
                 )
                 enviar_telegram(msg)
+                registrar_operacion(
+                    symbol, timeframe, senal, entrada, salida_1, stop_loss,
+                    tipo_mercado=tipo_mercado, nombre_mostrar=nombre_limpio
+                )
                 historial[clave] = datetime.now(timezone.utc).isoformat()
                 alertas_enviadas += 1
-                print(f"[BINGX COMMODITIES] Alerta {senal} enviada: {nombre_limpio} ({timeframe})")
 
             time.sleep(0.25)
         except Exception as e:
-            print(f"[BINGX COMMODITIES] Error analizando {nombre_limpio}: {e}")
+            print(f"[BINGX {tipo_mercado}] Error analizando {nombre_limpio}: {e}")
 
     guardar_historial(historial)
     return alertas_enviadas
 
-
 if __name__ == "__main__":
     try:
         ex = crear_exchange()
+        revisar_seguimiento_operaciones(ex)
         lista_top150 = obtener_top_pares(ex)
         total_4h = escanear_bingx_spot(ex, lista_top150, "4h")
         total_1d = escanear_bingx_spot(ex, lista_top150, "1d")
-        comm_4h = escanear_commodities_bingx("4h")
-        comm_1d = escanear_commodities_bingx("1d")
+        tradfi_4h = escanear_tradfi_bingx("4h")
+        tradfi_1d = escanear_tradfi_bingx("1d")
 
-        if (total_4h + total_1d + comm_4h + comm_1d) > 0:
+        if (total_4h + total_1d + tradfi_4h + tradfi_1d) > 0:
             generar_informe_btc(ex)
     except Exception as e:
         print(f"Error general en la ejecución: {e}")
-        
-
-
