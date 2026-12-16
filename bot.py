@@ -324,13 +324,7 @@ def confirmar_marco_menor(exchange, symbol, timeframe_principal):
     return True
      
 def generar_informe_btc(exchange):
-    print("Analizando brújula BTC/USDT en 1h, 2h, 3h, 4h y 1d...")
-    tfs = ["1h", "2h", "3h", "4h", "1d"]
-    lineas_tf = []
-    entradas_activas = []
     precio_btc = 0.0
-    tendencia_4h = "NEUTRAL"
-
     try:
         ticker_btc = exchange.fetch_ticker("BTC/USDT")
         if ticker_btc and ticker_btc.get("last"):
@@ -338,65 +332,40 @@ def generar_informe_btc(exchange):
     except Exception:
         pass
 
-    for tf in tfs:
+    resumen_tfs = []
+    for tf, nombre_tf in [("4h", "4H"), ("1d", "Diario")]:
+        tendencia = "Neutral"
+        estado_entrada = "Sin entrada"
         try:
             ohlcv = obtener_velas_seguro(exchange, "BTC/USDT", timeframe=tf, limit=230)
-            if not ohlcv or len(ohlcv) < 205:
-                lineas_tf.append(f"• <b>{tf.upper()}:</b> Sin datos")
-                continue
+            if ohlcv and len(ohlcv) >= 205:
+                df = pd.DataFrame(ohlcv, columns=["timestamp", "open", "high", "low", "close", "volume"])
+                df = calcular_indicadores(df)
+                v = df.iloc[-2]
+                if precio_btc == 0:
+                    precio_btc = float(v["close"])
 
-            df = pd.DataFrame(ohlcv, columns=["timestamp", "open", "high", "low", "close", "volume"])
-            df = calcular_indicadores(df)
-            v = df.iloc[-2]
+                if v["close"] > v["ema55"] and v["close"] > v["ema200"]:
+                    tendencia = "Alcista"
+                elif v["close"] < v["ema55"] and v["close"] < v["ema200"]:
+                    tendencia = "Bajista"
+                else:
+                    tendencia = "Rango"
 
-            if precio_btc == 0:
-                precio_btc = v["close"]
-
-            senal = evaluar_senales_spot(df, timeframe=tf)
-            if senal == "REBOTE_CORTO_4H":
-                entradas_activas.append(f"{tf.upper()} (Rebote corto)")
-                estado_txt = "🟡 POSIBLE REBOTE"
-            elif senal:
-                entradas_activas.append(tf.upper())
-                estado_txt = "🟢 ENTRADA"
-            else:
-                estado_txt = "Esperar"
-
-            if v["close"] > v["ema55"] and v["close"] > v["ema200"]:
-                dir_ema = "Alcista"
-            elif v["close"] < v["ema55"] and v["close"] < v["ema200"]:
-                dir_ema = "Bajista"
-            else:
-                dir_ema = "Rango"
-
-            if tf == "4h":
-                tendencia_4h = dir_ema
-
-            lineas_tf.append(f"• <b>{tf.upper()}:</b> {dir_ema} | {estado_txt}")
-            time.sleep(0.3)
+                if evaluar_senales_spot(df, timeframe=tf):
+                    estado_entrada = "Con entrada"
         except Exception as e:
-            print(f"Error leyendo BTC {tf}: {e}")
-            lineas_tf.append(f"• <b>{tf.upper()}:</b> Sin datos")
+            print(f"Error leyendo contexto BTC {tf}: {e}")
 
-    ahora_arg = datetime.now(TZ_ARG).strftime("%d/%m/%Y · %H:%M h")
-    resumen_entradas = (
-        f"🟢 Entradas activas: {', '.join(entradas_activas)}"
-        if entradas_activas
-        else "Entradas activas: Ninguna por ahora"
-    )
+        resumen_tfs.append(f"• <b>{nombre_tf}:</b> {tendencia} | {estado_entrada}")
 
+    ahora_arg = datetime.now(TZ_ARG).strftime("%d/%m · %H:%M h")
     msg_btc = (
-        f"▪️ <b>BRÚJULA BITCOIN (BTC/USDT)</b>\n"
-        f"SPOT\n\n"
-        f"{ahora_arg}\n\n"
-        f"🟢 Contexto 4H: <b>{tendencia_4h}</b> | Precio: {formatear_precio(precio_btc)}\n"
-        f"{resumen_entradas}\n"
-        f"────────────────────\n\n"
-        + "\n".join(lineas_tf)
-        + "\n────────────────────"
+        f"₿ <b>BITCOIN</b> ({ahora_arg})\n"
+        f"💵 <b>Precio actual:</b> {formatear_precio(precio_btc)}\n"
+        + "\n".join(resumen_tfs)
     )
     enviar_telegram(msg_btc)
-    return tendencia_4h
 
 
 MIS_MONEDAS = ["BTC", "ETH", "NEO", "ADA", "DOT", "XRP", "SOL", "OPENEDEN", "LINK", "PAXG", "XAUT"]
