@@ -76,5 +76,57 @@
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-17T09:02:42.818592+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "ENA/USDT",
+    "nombre_mostrar": "ENA/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 0.112681,
+    "salida": 0.12052147835619856,
+    "recompra": 0.1006691241183732,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-17T12:02:02.865868+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "NCSKSPCX2USD/USDT:USDT",
+    "nombre_mostrar": "SPCX",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 149.93,
+    "salida": 154.13260873433353,
+    "recompra": 145.67800960416065,
+    "tipo_mercado": "ACCIONES",
+    "fecha_inicio": "2026-12-17T12:03:26.824678+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "NCSKAVGO2USD/USDT:USDT",
+    "nombre_mostrar": "AVGO",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 366.96355,
+    "salida": 380.14654890367314,
+    "recompra": 352.237474785247,
+    "tipo_mercado": "ACCIONES",
+    "fecha_inicio": "2026-12-17T12:03:37.779383+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "NCSKMETA2USD/USDT:USDT",
+    "nombre_mostrar": "META",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 689.7678000000001,
+    "salida": 705.9964909006906,
+    "recompra": 671.4848156776902,
+    "tipo_mercado": "ACCIONES",
+    "fecha_inicio": "2026-12-17T12:03:44.318539+00:00",
+    "horas_duracion": 72
   }
 ]
