@@ -37,5 +37,31 @@
     "tipo_mercado": "ACCIONES",
     "fecha_inicio": "2026-12-17T00:03:38.380398+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "PEPE/USDT",
+    "nombre_mostrar": "PEPE/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 3.771e-06,
+    "salida": 3.970514586396103e-06,
+    "recompra": 3.5511114120304988e-06,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-17T04:31:50.157076+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "GRVT/USDT",
+    "nombre_mostrar": "GRVT/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 0.13608,
+    "salida": 0.15920105517520805,
+    "recompra": 0.11873920861859398,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-17T04:32:03.378407+00:00",
+    "horas_duracion": 72
   }
 ]
