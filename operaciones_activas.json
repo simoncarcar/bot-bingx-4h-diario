@@ -89,5 +89,18 @@
     "tipo_mercado": "ACCIONES",
     "fecha_inicio": "2026-12-17T12:03:26.824678+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "NCSKMETA2USD/USDT:USDT",
+    "nombre_mostrar": "META",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 700.66,
+    "salida": 719.2094992221007,
+    "recompra": 673.1410705722956,
+    "tipo_mercado": "ACCIONES",
+    "fecha_inicio": "2026-12-17T16:33:20.922459+00:00",
+    "horas_duracion": 72
   }
 ]
