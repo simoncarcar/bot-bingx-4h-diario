@@ -13,19 +13,6 @@
     "horas_duracion": 72
   },
   {
-    "symbol": "NCSKMU2USD/USDT:USDT",
-    "nombre_mostrar": "MU",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 812.004,
-    "salida": 850.3676300766913,
-    "recompra": 760.3968781434836,
-    "tipo_mercado": "ACCIONES",
-    "fecha_inicio": "2026-12-17T00:03:38.380398+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "PEPE/USDT",
     "nombre_mostrar": "PEPE/USDT",
     "timeframe": "4h",
@@ -115,5 +102,18 @@
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-17T21:02:49.945981+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "NCSKPLTR2USD/USDT:USDT",
+    "nombre_mostrar": "PLTR",
+    "timeframe": "1d",
+    "etiqueta_tf": "Diaria",
+    "senal": "TENDENCIA",
+    "entrada": 193.53,
+    "salida": 208.53974847259127,
+    "recompra": 176.2250336223365,
+    "tipo_mercado": "ACCIONES",
+    "fecha_inicio": "2026-12-18T00:04:25.642018+00:00",
+    "horas_duracion": 240
   }
 ]
