@@ -115,5 +115,18 @@
     "tipo_mercado": "ACCIONES",
     "fecha_inicio": "2026-12-18T00:04:25.642018+00:00",
     "horas_duracion": 240
+  },
+  {
+    "symbol": "NCSKFRHC2USD/USDT:USDT",
+    "nombre_mostrar": "FRHC",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 190.2,
+    "salida": 198.75997971464844,
+    "recompra": 182.51994243071107,
+    "tipo_mercado": "ACCIONES",
+    "fecha_inicio": "2026-12-18T04:33:38.043762+00:00",
+    "horas_duracion": 72
   }
 ]
