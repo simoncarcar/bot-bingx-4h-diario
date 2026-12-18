@@ -26,19 +26,6 @@
     "horas_duracion": 72
   },
   {
-    "symbol": "GRVT/USDT",
-    "nombre_mostrar": "GRVT/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 0.13608,
-    "salida": 0.15920105517520805,
-    "recompra": 0.11873920861859398,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-17T04:32:03.378407+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "BARD/USDT",
     "nombre_mostrar": "BARD/USDT",
     "timeframe": "4h",
