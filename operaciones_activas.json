@@ -1,18 +1,5 @@
 [
   {
-    "symbol": "BARD/USDT",
-    "nombre_mostrar": "BARD/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 0.0791,
-    "salida": 0.09370756117833971,
-    "recompra": 0.06814432911624523,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-17T09:02:42.818592+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "NCSKMETA2USD/USDT:USDT",
     "nombre_mostrar": "META",
     "timeframe": "4h",
@@ -37,19 +24,6 @@
     "tipo_mercado": "ACCIONES",
     "fecha_inicio": "2026-12-18T00:04:25.642018+00:00",
     "horas_duracion": 240
-  },
-  {
-    "symbol": "WFI/USDT",
-    "nombre_mostrar": "WFI/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 2.037533,
-    "salida": 2.060447852292732,
-    "recompra": 2.020346860780451,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-18T16:31:49.805301+00:00",
-    "horas_duracion": 72
   },
   {
     "symbol": "SPCXB/USDT",
