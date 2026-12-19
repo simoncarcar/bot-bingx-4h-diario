@@ -13,19 +13,6 @@
     "horas_duracion": 72
   },
   {
-    "symbol": "PEPE/USDT",
-    "nombre_mostrar": "PEPE/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 3.771e-06,
-    "salida": 3.970514586396103e-06,
-    "recompra": 3.5511114120304988e-06,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-17T04:31:50.157076+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "BARD/USDT",
     "nombre_mostrar": "BARD/USDT",
     "timeframe": "4h",
