@@ -1,18 +1,5 @@
 [
   {
-    "symbol": "CFX/USDT",
-    "nombre_mostrar": "CFX/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 0.03193,
-    "salida": 0.035125948582085495,
-    "recompra": 0.028645874048634487,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-16T13:25:15.738915+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "BARD/USDT",
     "nombre_mostrar": "BARD/USDT",
     "timeframe": "4h",
