@@ -89,5 +89,31 @@
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-19T00:03:01.648738+00:00",
     "horas_duracion": 240
+  },
+  {
+    "symbol": "HYPE/USDT",
+    "nombre_mostrar": "HYPE/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 66.47,
+    "salida": 69.9039983232041,
+    "recompra": 63.37008274719774,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-19T04:32:13.262422+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "STRK/USDT",
+    "nombre_mostrar": "STRK/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 0.04572,
+    "salida": 0.050490510740581813,
+    "recompra": 0.04169001890714449,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-19T04:32:19.256627+00:00",
+    "horas_duracion": 72
   }
 ]
