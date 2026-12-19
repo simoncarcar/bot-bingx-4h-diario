@@ -39,19 +39,6 @@
     "horas_duracion": 72
   },
   {
-    "symbol": "RIVER/USDT",
-    "nombre_mostrar": "RIVER/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 1.11,
-    "salida": 1.319710347102574,
-    "recompra": 0.8772999622408861,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-17T21:02:49.945981+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "NCSKPLTR2USD/USDT:USDT",
     "nombre_mostrar": "PLTR",
     "timeframe": "1d",
