@@ -115,5 +115,18 @@
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-19T04:32:19.256627+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "CRYPGPT/USDT",
+    "nombre_mostrar": "CRYPGPT/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 0.08622013,
+    "salida": 0.08941698507713736,
+    "recompra": 0.08382248869214699,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-19T09:02:15.046912+00:00",
+    "horas_duracion": 72
   }
 ]
