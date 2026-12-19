@@ -39,19 +39,6 @@
     "horas_duracion": 72
   },
   {
-    "symbol": "ENA/USDT",
-    "nombre_mostrar": "ENA/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 0.112681,
-    "salida": 0.12052147835619856,
-    "recompra": 0.1006691241183732,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-17T12:02:02.865868+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "NCSKMETA2USD/USDT:USDT",
     "nombre_mostrar": "META",
     "timeframe": "4h",
@@ -102,5 +89,31 @@
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-18T16:31:49.805301+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "SPCXB/USDT",
+    "nombre_mostrar": "SPCXB/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 154.0143,
+    "salida": 158.66162556093326,
+    "recompra": 148.02650726515955,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-19T00:02:37.934748+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "APEPE/USDT",
+    "nombre_mostrar": "APEPE/USDT",
+    "timeframe": "1d",
+    "etiqueta_tf": "Diaria",
+    "senal": "TENDENCIA",
+    "entrada": 1.7133e-06,
+    "salida": 1.9024308540346514e-06,
+    "recompra": 1.4762190837042448e-06,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-19T00:03:01.648738+00:00",
+    "horas_duracion": 240
   }
 ]
