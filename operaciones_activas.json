@@ -89,5 +89,31 @@
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-20T10:32:13.028299+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "DODO/USDT",
+    "nombre_mostrar": "DODO/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "PULLBACK_EMA10",
+    "entrada": 0.04511,
+    "salida": 0.046932683037874026,
+    "recompra": 0.04085642491256193,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-20T21:02:41.146282+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "ALGO/USDT",
+    "nombre_mostrar": "ALGO/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 0.1126,
+    "salida": 0.12050107744983757,
+    "recompra": 0.10312018159730395,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-20T21:02:50.650502+00:00",
+    "horas_duracion": 72
   }
 ]
