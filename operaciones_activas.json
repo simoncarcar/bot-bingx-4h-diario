@@ -89,5 +89,18 @@
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-20T00:02:21.751885+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "BARD/USDT",
+    "nombre_mostrar": "BARD/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 0.0862,
+    "salida": 0.09901573477668224,
+    "recompra": 0.07658819891748832,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-20T10:32:13.028299+00:00",
+    "horas_duracion": 72
   }
 ]
