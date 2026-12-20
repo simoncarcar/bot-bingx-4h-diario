@@ -89,5 +89,18 @@
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-19T09:02:15.046912+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "ICNT/USDT",
+    "nombre_mostrar": "ICNT/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "PULLBACK_EMA10",
+    "entrada": 0.52071,
+    "salida": 0.5805381024810172,
+    "recompra": 0.4620435872320814,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-20T00:02:21.751885+00:00",
+    "horas_duracion": 72
   }
 ]
