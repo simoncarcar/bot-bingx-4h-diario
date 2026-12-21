@@ -115,5 +115,18 @@
     "tipo_mercado": "ACCIONES",
     "fecha_inicio": "2026-12-21T04:33:32.004302+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "POWER/USDT",
+    "nombre_mostrar": "POWER/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 0.13364,
+    "salida": 0.16141318462738297,
+    "recompra": 0.1128101115294628,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-21T06:02:35.021903+00:00",
+    "horas_duracion": 72
   }
 ]
