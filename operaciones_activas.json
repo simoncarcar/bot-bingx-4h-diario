@@ -102,18 +102,5 @@
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-21T06:02:35.021903+00:00",
     "horas_duracion": 72
-  },
-  {
-    "symbol": "USD1/USDT",
-    "nombre_mostrar": "USD1/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 0.99537595,
-    "salida": 0.9965781898068866,
-    "recompra": 0.994474270144835,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-21T12:02:25.921624+00:00",
-    "horas_duracion": 72
   }
 ]
