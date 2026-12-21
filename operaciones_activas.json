@@ -65,19 +65,6 @@
     "horas_duracion": 72
   },
   {
-    "symbol": "ICNT/USDT",
-    "nombre_mostrar": "ICNT/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "PULLBACK_EMA10",
-    "entrada": 0.52071,
-    "salida": 0.5805381024810172,
-    "recompra": 0.4620435872320814,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-20T00:02:21.751885+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "BARD/USDT",
     "nombre_mostrar": "BARD/USDT",
     "timeframe": "4h",
@@ -115,5 +102,18 @@
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-21T00:03:12.006804+00:00",
     "horas_duracion": 240
+  },
+  {
+    "symbol": "NCSKMETA2USD/USDT:USDT",
+    "nombre_mostrar": "META",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "PULLBACK_EMA10",
+    "entrada": 726.4069999999999,
+    "salida": 735.5087543176464,
+    "recompra": 701.9637219166732,
+    "tipo_mercado": "ACCIONES",
+    "fecha_inicio": "2026-12-21T04:33:32.004302+00:00",
+    "horas_duracion": 72
   }
 ]
