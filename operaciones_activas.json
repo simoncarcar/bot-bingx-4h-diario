@@ -1,18 +1,5 @@
 [
   {
-    "symbol": "NCSKPLTR2USD/USDT:USDT",
-    "nombre_mostrar": "PLTR",
-    "timeframe": "1d",
-    "etiqueta_tf": "Diaria",
-    "senal": "TENDENCIA",
-    "entrada": 193.53,
-    "salida": 208.53974847259127,
-    "recompra": 176.2250336223365,
-    "tipo_mercado": "ACCIONES",
-    "fecha_inicio": "2026-12-18T00:04:25.642018+00:00",
-    "horas_duracion": 240
-  },
-  {
     "symbol": "SPCXB/USDT",
     "nombre_mostrar": "SPCXB/USDT",
     "timeframe": "4h",
@@ -88,19 +75,6 @@
     "recompra": 0.1128101115294628,
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-21T06:02:35.021903+00:00",
-    "horas_duracion": 72
-  },
-  {
-    "symbol": "USD1/USDT",
-    "nombre_mostrar": "USD1/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 0.9954159499999999,
-    "salida": 0.9965737441294145,
-    "recompra": 0.9945234240940539,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-21T16:32:12.081726+00:00",
     "horas_duracion": 72
   }
 ]
