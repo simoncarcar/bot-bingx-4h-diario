@@ -65,16 +65,16 @@
     "horas_duracion": 72
   },
   {
-    "symbol": "APEPE/USDT",
-    "nombre_mostrar": "APEPE/USDT",
+    "symbol": "USD1/USDT",
+    "nombre_mostrar": "USD1/USDT",
     "timeframe": "4h",
     "etiqueta_tf": "4H",
     "senal": "TENDENCIA",
-    "entrada": 1.7561e-06,
-    "salida": 1.8549222075888152e-06,
-    "recompra": 1.6634811198518026e-06,
+    "entrada": 0.99560095,
+    "salida": 0.9969288044306477,
+    "recompra": 0.9946050591770143,
     "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-22T13:31:46.352545+00:00",
+    "fecha_inicio": "2026-12-22T15:02:07.363552+00:00",
     "horas_duracion": 72
   }
 ]
