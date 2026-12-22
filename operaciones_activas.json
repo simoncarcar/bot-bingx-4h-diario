@@ -1,18 +1,5 @@
 [
   {
-    "symbol": "SPCXB/USDT",
-    "nombre_mostrar": "SPCXB/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 154.0143,
-    "salida": 158.66162556093326,
-    "recompra": 148.02650726515955,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-19T00:02:37.934748+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "APEPE/USDT",
     "nombre_mostrar": "APEPE/USDT",
     "timeframe": "1d",
@@ -62,19 +49,6 @@
     "recompra": 0.1128101115294628,
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-21T06:02:35.021903+00:00",
-    "horas_duracion": 72
-  },
-  {
-    "symbol": "USD1/USDT",
-    "nombre_mostrar": "USD1/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 0.9954359500000001,
-    "salida": 0.9966513949108959,
-    "recompra": 0.9945243663168282,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-22T00:02:05.900964+00:00",
     "horas_duracion": 72
   },
   {
