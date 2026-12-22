@@ -52,19 +52,6 @@
     "horas_duracion": 240
   },
   {
-    "symbol": "USD1/USDT",
-    "nombre_mostrar": "USD1/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 0.9955159499999999,
-    "salida": 0.9967660059929518,
-    "recompra": 0.994578408005286,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-22T04:31:43.350367+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "NCSKIBMR2USD/USDT:USDT",
     "nombre_mostrar": "IBMR",
     "timeframe": "4h",
