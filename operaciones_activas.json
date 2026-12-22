@@ -65,29 +65,16 @@
     "horas_duracion": 72
   },
   {
-    "symbol": "NCCO1OILBRENT2USD/USDT:USDT",
-    "nombre_mostrar": "PETR\u00d3LEO BRENT",
+    "symbol": "APEPE/USDT",
+    "nombre_mostrar": "APEPE/USDT",
     "timeframe": "4h",
     "etiqueta_tf": "4H",
     "senal": "TENDENCIA",
-    "entrada": 89.48505,
-    "salida": 90.78315187318958,
-    "recompra": 87.35484746594965,
-    "tipo_mercado": "COMMODITIES",
-    "fecha_inicio": "2026-12-22T12:03:37.137762+00:00",
-    "horas_duracion": 72
-  },
-  {
-    "symbol": "NCCO1OILWTI2USD/USDT:USDT",
-    "nombre_mostrar": "PETR\u00d3LEO WTI",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 82.45535000000001,
-    "salida": 83.7254387581259,
-    "recompra": 80.4413605375151,
-    "tipo_mercado": "COMMODITIES",
-    "fecha_inicio": "2026-12-22T12:03:38.523213+00:00",
+    "entrada": 1.7561e-06,
+    "salida": 1.8549222075888152e-06,
+    "recompra": 1.6634811198518026e-06,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-22T13:31:46.352545+00:00",
     "horas_duracion": 72
   }
 ]
