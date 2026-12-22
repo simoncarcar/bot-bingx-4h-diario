@@ -65,16 +65,16 @@
     "horas_duracion": 72
   },
   {
-    "symbol": "USD1/USDT",
-    "nombre_mostrar": "USD1/USDT",
+    "symbol": "NCSKMETA2USD/USDT:USDT",
+    "nombre_mostrar": "META",
     "timeframe": "4h",
     "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 0.99560095,
-    "salida": 0.9969288044306477,
-    "recompra": 0.9946050591770143,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-22T15:02:07.363552+00:00",
+    "senal": "PULLBACK_EMA10",
+    "entrada": 730.9504,
+    "salida": 742.0365582636132,
+    "recompra": 711.9997250690225,
+    "tipo_mercado": "ACCIONES",
+    "fecha_inicio": "2026-12-22T16:33:11.172380+00:00",
     "horas_duracion": 72
   }
 ]
