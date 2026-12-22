@@ -63,5 +63,31 @@
     "tipo_mercado": "ACCIONES",
     "fecha_inicio": "2026-12-22T04:33:32.772739+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "NCCO1OILBRENT2USD/USDT:USDT",
+    "nombre_mostrar": "PETR\u00d3LEO BRENT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 89.48505,
+    "salida": 90.78315187318958,
+    "recompra": 87.35484746594965,
+    "tipo_mercado": "COMMODITIES",
+    "fecha_inicio": "2026-12-22T12:03:37.137762+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "NCCO1OILWTI2USD/USDT:USDT",
+    "nombre_mostrar": "PETR\u00d3LEO WTI",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 82.45535000000001,
+    "salida": 83.7254387581259,
+    "recompra": 80.4413605375151,
+    "tipo_mercado": "COMMODITIES",
+    "fecha_inicio": "2026-12-22T12:03:38.523213+00:00",
+    "horas_duracion": 72
   }
 ]
