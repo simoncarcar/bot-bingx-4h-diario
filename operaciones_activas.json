@@ -65,19 +65,6 @@
     "horas_duracion": 72
   },
   {
-    "symbol": "USD1/USDT",
-    "nombre_mostrar": "USD1/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 0.9956159499999999,
-    "salida": 0.9970536818406706,
-    "recompra": 0.994537651119497,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-23T00:02:14.188985+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "STRK/USDT",
     "nombre_mostrar": "STRK/USDT",
     "timeframe": "4h",
