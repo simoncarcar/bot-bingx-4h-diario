@@ -63,5 +63,44 @@
     "tipo_mercado": "ACCIONES",
     "fecha_inicio": "2026-12-22T16:33:11.172380+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "USD1/USDT",
+    "nombre_mostrar": "USD1/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 0.9956159499999999,
+    "salida": 0.9970536818406706,
+    "recompra": 0.994537651119497,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-23T00:02:14.188985+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "STRK/USDT",
+    "nombre_mostrar": "STRK/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 0.05689,
+    "salida": 0.06387246381821651,
+    "recompra": 0.047948688930153825,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-23T00:02:19.949632+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "POWER/USDT",
+    "nombre_mostrar": "POWER/USDT",
+    "timeframe": "1d",
+    "etiqueta_tf": "Diaria",
+    "senal": "TENDENCIA",
+    "entrada": 0.15059,
+    "salida": 0.23123439657754083,
+    "recompra": 0.09010670256684439,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-23T00:03:12.370591+00:00",
+    "horas_duracion": 240
   }
 ]
