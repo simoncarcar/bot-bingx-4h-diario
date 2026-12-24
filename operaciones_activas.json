@@ -258,5 +258,18 @@
     "tipo_mercado": "ACCIONES",
     "fecha_inicio": "2026-12-24T16:33:41.777443+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "NCSKCRCL2USD/USDT:USDT",
+    "nombre_mostrar": "CRCL",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 47.98,
+    "salida": 50.17577011579866,
+    "recompra": 46.30887000933255,
+    "tipo_mercado": "ACCIONES",
+    "fecha_inicio": "2026-12-24T18:04:15.172344+00:00",
+    "horas_duracion": 72
   }
 ]
