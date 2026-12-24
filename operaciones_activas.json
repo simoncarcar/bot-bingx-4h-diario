@@ -271,5 +271,18 @@
     "tipo_mercado": "ACCIONES",
     "fecha_inicio": "2026-12-24T18:04:15.172344+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "NCSKMSFT2USD/USDT:USDT",
+    "nombre_mostrar": "MSFT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 463.854,
+    "salida": 470.02778016611376,
+    "recompra": 456.259680680359,
+    "tipo_mercado": "ACCIONES",
+    "fecha_inicio": "2026-12-24T21:03:52.881302+00:00",
+    "horas_duracion": 72
   }
 ]
