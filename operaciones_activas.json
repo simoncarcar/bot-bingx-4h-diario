@@ -128,5 +128,70 @@
     "tipo_mercado": "ACCIONES",
     "fecha_inicio": "2026-12-24T04:33:32.498326+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "ETH/USDT",
+    "nombre_mostrar": "ETH/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 1554.09,
+    "salida": 1621.0394050777481,
+    "recompra": 1500.7596288436544,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-24T09:02:20.180931+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "PUMP/USDT",
+    "nombre_mostrar": "PUMP/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 0.0029,
+    "salida": 0.003112766059437555,
+    "recompra": 0.002665311771223322,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-24T09:02:35.587819+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "ARB/USDT",
+    "nombre_mostrar": "ARB/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 0.1115,
+    "salida": 0.11815941283457101,
+    "recompra": 0.1053897910904636,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-24T09:02:47.317098+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "MMT/USDT",
+    "nombre_mostrar": "MMT/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 0.1576,
+    "salida": 0.17733491134177076,
+    "recompra": 0.1425386947937584,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-24T09:02:56.283358+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "NCSKBE2USD/USDT:USDT",
+    "nombre_mostrar": "BE",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 217.07,
+    "salida": 226.96210603471704,
+    "recompra": 207.49827490394898,
+    "tipo_mercado": "ACCIONES",
+    "fecha_inicio": "2026-12-24T09:03:53.587274+00:00",
+    "horas_duracion": 72
   }
 ]
