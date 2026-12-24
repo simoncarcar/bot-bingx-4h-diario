@@ -89,5 +89,44 @@
     "tipo_mercado": "ACCIONES",
     "fecha_inicio": "2026-12-23T09:03:56.638045+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "VVV/USDT",
+    "nombre_mostrar": "VVV/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 32.502624999999995,
+    "salida": 34.838379344751964,
+    "recompra": 29.371053144473287,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-24T04:32:17.835820+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "NCSKSPY2USD/USDT:USDT",
+    "nombre_mostrar": "SPY",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 733.23795,
+    "salida": 739.298479820769,
+    "recompra": 725.0784837846185,
+    "tipo_mercado": "ACCIONES",
+    "fecha_inicio": "2026-12-24T04:33:30.494135+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "NCSKAVGO2USD/USDT:USDT",
+    "nombre_mostrar": "AVGO",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 399.23,
+    "salida": 410.8734522904179,
+    "recompra": 387.0093138092763,
+    "tipo_mercado": "ACCIONES",
+    "fecha_inicio": "2026-12-24T04:33:32.498326+00:00",
+    "horas_duracion": 72
   }
 ]
