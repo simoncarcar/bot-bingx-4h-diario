@@ -39,32 +39,6 @@
     "horas_duracion": 72
   },
   {
-    "symbol": "NCSKMETA2USD/USDT:USDT",
-    "nombre_mostrar": "META",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "PULLBACK_EMA10",
-    "entrada": 730.9504,
-    "salida": 742.0365582636132,
-    "recompra": 711.9997250690225,
-    "tipo_mercado": "ACCIONES",
-    "fecha_inicio": "2026-12-22T16:33:11.172380+00:00",
-    "horas_duracion": 72
-  },
-  {
-    "symbol": "STRK/USDT",
-    "nombre_mostrar": "STRK/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 0.05689,
-    "salida": 0.06387246381821651,
-    "recompra": 0.047948688930153825,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-23T00:02:19.949632+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "POWER/USDT",
     "nombre_mostrar": "POWER/USDT",
     "timeframe": "1d",
@@ -127,19 +101,6 @@
     "recompra": 1500.7596288436544,
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-24T09:02:20.180931+00:00",
-    "horas_duracion": 72
-  },
-  {
-    "symbol": "PUMP/USDT",
-    "nombre_mostrar": "PUMP/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 0.0029,
-    "salida": 0.003112766059437555,
-    "recompra": 0.002665311771223322,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-24T09:02:35.587819+00:00",
     "horas_duracion": 72
   },
   {
@@ -218,6 +179,84 @@
     "recompra": 96.57609033362569,
     "tipo_mercado": "ACCIONES",
     "fecha_inicio": "2026-12-24T12:03:46.690882+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "LINK/USDT",
+    "nombre_mostrar": "LINK/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 8.036919999999999,
+    "salida": 8.357206265110898,
+    "recompra": 7.688371885499325,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-24T16:32:14.069043+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "UNI/USDT",
+    "nombre_mostrar": "UNI/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 4.481,
+    "salida": 4.709516721256155,
+    "recompra": 4.3022038359423975,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-24T16:32:17.040412+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "MARSCOIN/USDT",
+    "nombre_mostrar": "MARSCOIN/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 0.04389,
+    "salida": 0.047470603521771786,
+    "recompra": 0.04010315462913635,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-24T16:32:40.011332+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "NCSKQQQ2USD/USDT:USDT",
+    "nombre_mostrar": "QQQ",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 680.6974,
+    "salida": 689.2176882910333,
+    "recompra": 670.5373785893166,
+    "tipo_mercado": "ACCIONES",
+    "fecha_inicio": "2026-12-24T16:33:35.067151+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "NCSKMETA2USD/USDT:USDT",
+    "nombre_mostrar": "META",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 738.23,
+    "salida": 750.6981313070987,
+    "recompra": 721.4381478690483,
+    "tipo_mercado": "ACCIONES",
+    "fecha_inicio": "2026-12-24T16:33:37.422493+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "NCSKWDC2USD/USDT:USDT",
+    "nombre_mostrar": "WDC",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 364.14,
+    "salida": 376.99070822639004,
+    "recompra": 354.50196883020743,
+    "tipo_mercado": "ACCIONES",
+    "fecha_inicio": "2026-12-24T16:33:41.777443+00:00",
     "horas_duracion": 72
   }
 ]
