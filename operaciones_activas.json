@@ -104,19 +104,6 @@
     "horas_duracion": 72
   },
   {
-    "symbol": "NCSKSPY2USD/USDT:USDT",
-    "nombre_mostrar": "SPY",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 733.23795,
-    "salida": 739.298479820769,
-    "recompra": 725.0784837846185,
-    "tipo_mercado": "ACCIONES",
-    "fecha_inicio": "2026-12-24T04:33:30.494135+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "NCSKAVGO2USD/USDT:USDT",
     "nombre_mostrar": "AVGO",
     "timeframe": "4h",
