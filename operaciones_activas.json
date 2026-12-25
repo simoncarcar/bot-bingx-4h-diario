@@ -26,19 +26,6 @@
     "horas_duracion": 240
   },
   {
-    "symbol": "NCSKIBMR2USD/USDT:USDT",
-    "nombre_mostrar": "IBMR",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 282.6417,
-    "salida": 286.9930615714941,
-    "recompra": 276.75861150911436,
-    "tipo_mercado": "ACCIONES",
-    "fecha_inicio": "2026-12-22T04:33:32.772739+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "POWER/USDT",
     "nombre_mostrar": "POWER/USDT",
     "timeframe": "1d",
