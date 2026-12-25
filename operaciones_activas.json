@@ -52,19 +52,6 @@
     "horas_duracion": 240
   },
   {
-    "symbol": "NCSKFRHC2USD/USDT:USDT",
-    "nombre_mostrar": "FRHC",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 196.8,
-    "salida": 202.48248941621554,
-    "recompra": 191.73157140110646,
-    "tipo_mercado": "ACCIONES",
-    "fecha_inicio": "2026-12-23T09:03:56.638045+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "VVV/USDT",
     "nombre_mostrar": "VVV/USDT",
     "timeframe": "4h",
