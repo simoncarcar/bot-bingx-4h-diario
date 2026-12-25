@@ -284,5 +284,18 @@
     "tipo_mercado": "ACCIONES",
     "fecha_inicio": "2026-12-24T21:03:52.881302+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "CTM/USDT",
+    "nombre_mostrar": "CTM/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 0.1968095,
+    "salida": 0.2018621879268634,
+    "recompra": 0.19301998405485246,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-25T01:32:16.935111+00:00",
+    "horas_duracion": 72
   }
 ]
