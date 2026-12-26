@@ -65,19 +65,6 @@
     "horas_duracion": 72
   },
   {
-    "symbol": "ARB/USDT",
-    "nombre_mostrar": "ARB/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 0.1115,
-    "salida": 0.11815941283457101,
-    "recompra": 0.1053897910904636,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-24T09:02:47.317098+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "NCSKBE2USD/USDT:USDT",
     "nombre_mostrar": "BE",
     "timeframe": "4h",
@@ -140,19 +127,6 @@
     "recompra": 4.3022038359423975,
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-24T16:32:17.040412+00:00",
-    "horas_duracion": 72
-  },
-  {
-    "symbol": "MARSCOIN/USDT",
-    "nombre_mostrar": "MARSCOIN/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 0.04389,
-    "salida": 0.047470603521771786,
-    "recompra": 0.04010315462913635,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-24T16:32:40.011332+00:00",
     "horas_duracion": 72
   },
   {
