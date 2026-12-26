@@ -78,19 +78,6 @@
     "horas_duracion": 72
   },
   {
-    "symbol": "MMT/USDT",
-    "nombre_mostrar": "MMT/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 0.1576,
-    "salida": 0.17733491134177076,
-    "recompra": 0.1425386947937584,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-24T09:02:56.283358+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "NCSKBE2USD/USDT:USDT",
     "nombre_mostrar": "BE",
     "timeframe": "4h",
