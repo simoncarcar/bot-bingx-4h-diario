@@ -258,18 +258,5 @@
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-25T09:02:20.260981+00:00",
     "horas_duracion": 72
-  },
-  {
-    "symbol": "PEPE/USDT",
-    "nombre_mostrar": "PEPE/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 4.01e-06,
-    "salida": 4.200122572164667e-06,
-    "recompra": 3.867408070876499e-06,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-25T12:02:13.611430+00:00",
-    "horas_duracion": 72
   }
 ]
