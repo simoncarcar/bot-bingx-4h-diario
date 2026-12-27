@@ -76,5 +76,31 @@
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-27T12:02:26.463043+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "PUMP/USDT",
+    "nombre_mostrar": "PUMP/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "PULLBACK_EMA10",
+    "entrada": 0.003365,
+    "salida": 0.0035485288131684957,
+    "recompra": 0.0030104205603395163,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-27T20:29:47.399267+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "LQR/USDT",
+    "nombre_mostrar": "LQR/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 0.149498,
+    "salida": 0.1615381168958135,
+    "recompra": 0.13907445730735352,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-27T20:29:58.200614+00:00",
+    "horas_duracion": 72
   }
 ]
