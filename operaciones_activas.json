@@ -78,19 +78,6 @@
     "horas_duracion": 72
   },
   {
-    "symbol": "UNI/USDT",
-    "nombre_mostrar": "UNI/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 4.481,
-    "salida": 4.709516721256155,
-    "recompra": 4.3022038359423975,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-24T16:32:17.040412+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "NCSKQQQ2USD/USDT:USDT",
     "nombre_mostrar": "QQQ",
     "timeframe": "4h",
@@ -166,6 +153,19 @@
     "recompra": 0.0007603457876264367,
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-26T09:02:44.438720+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "UNI/USDT",
+    "nombre_mostrar": "UNI/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 4.659,
+    "salida": 4.862034317718742,
+    "recompra": 4.419392879989534,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-27T12:02:26.463043+00:00",
     "horas_duracion": 72
   }
 ]
