@@ -39,32 +39,6 @@
     "horas_duracion": 240
   },
   {
-    "symbol": "ENA/USDT",
-    "nombre_mostrar": "ENA/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 0.1342,
-    "salida": 0.1433906459891865,
-    "recompra": 0.12148590120163312,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-24T12:02:17.812495+00:00",
-    "horas_duracion": 72
-  },
-  {
-    "symbol": "NCSKCOIN2USD/USDT:USDT",
-    "nombre_mostrar": "COIN",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 101.06,
-    "salida": 105.32365277167276,
-    "recompra": 96.57609033362569,
-    "tipo_mercado": "ACCIONES",
-    "fecha_inicio": "2026-12-24T12:03:46.690882+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "LINK/USDT",
     "nombre_mostrar": "LINK/USDT",
     "timeframe": "4h",
