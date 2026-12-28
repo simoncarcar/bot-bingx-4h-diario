@@ -600,13 +600,13 @@ def escanear_bingx_spot(exchange, top150, timeframe):
 
                 msg = (
                     f"▪️ <b>ACTIVACIÓN DEL INDICADOR</b>\n"
-                    f"SPOT\n\n"
-                    f"{ahora_arg}\n\n"
-                    f"🟢 <b>Activo:</b> {symbol}\n\n"
+                    f"SPOT\n"
+                    f"{ahora_arg}\n"
+                    f"🟢 <b>Activo:</b> {symbol}\n"
                     f"<b>Temporalidad:</b> {texto_temp}\n"
-                    f"────────────────────\n\n"
-                    f"<b>Precio de entrada sugerido:</b> {formatear_precio(entrada)}\n\n"
-                    f"<b>Precio de salida aproximada:</b> {formatear_precio(salida_1)}\n\n"
+                    f"────────────────────\n"
+                    f"<b>Precio de entrada sugerido:</b> {formatear_precio(entrada)}\n"
+                    f"<b>Precio de salida aproximada:</b> {formatear_precio(salida_1)}\n"
                     f"<b>Precio de recompra aproximada:</b> {formatear_precio(stop_loss)}\n"
                     f"────────────────────"
                 )
@@ -706,13 +706,13 @@ def escanear_tradfi_bingx(timeframe):
 
                 msg = (
                     f"▪️ <b>ACTIVACIÓN DEL INDICADOR</b>\n"
-                    f"{tipo_mercado}\n\n"
-                    f"{ahora_arg}\n\n"
-                    f"🟢 <b>Activo:</b> {nombre_limpio}\n\n"
+                    f"{tipo_mercado}\n"
+                    f"{ahora_arg}\n"
+                    f"🟢 <b>Activo:</b> {nombre_limpio}\n"
                     f"<b>Temporalidad:</b> {texto_temp}\n"
-                    f"────────────────────\n\n"
-                    f"<b>Precio de entrada sugerido:</b> {formatear_precio(entrada)}\n\n"
-                    f"<b>Precio de salida aproximada:</b> {formatear_precio(salida_1)}\n\n"
+                    f"────────────────────\n"
+                    f"<b>Precio de entrada sugerido:</b> {formatear_precio(entrada)}\n"
+                    f"<b>Precio de salida aproximada:</b> {formatear_precio(salida_1)}\n"
                     f"<b>Precio de recompra aproximada:</b> {formatear_precio(stop_loss)}\n"
                     f"────────────────────"
                 )
