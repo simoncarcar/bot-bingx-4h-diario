@@ -108,7 +108,6 @@ def obtener_velas_seguro(exchange, symbol, timeframe, limit=230, intentos=3):
                 raise e
 
 
-
 def calcular_indicadores(df):
     df["ema10"] = df["close"].ewm(span=10, adjust=False).mean()
     df["ema30"] = df["close"].ewm(span=30, adjust=False).mean()
@@ -155,8 +154,8 @@ def calcular_indicadores(df):
     delta_rsi = df["close"].diff()
     gain = (delta_rsi.where(delta_rsi > 0, 0)).ewm(alpha=1 / 14, adjust=False).mean()
     loss = (-delta_rsi.where(delta_rsi < 0, 0)).ewm(alpha=1 / 14, adjust=False).mean()
-    rs = gain / loss
-    df["rsi"] = 100 - (100 / (1 + rs))
+    rs = gain / loss.replace(0, np.nan)
+    df["rsi"] = (100 - (100 / (1 + rs))).fillna(100)
 
     df["atr"] = tr.ewm(alpha=1 / 14, adjust=False).mean()
     up_move = df["high"] - df["high"].shift(1)
@@ -166,14 +165,17 @@ def calcular_indicadores(df):
 
     plus_di = 100 * (pd.Series(plus_dm, index=df.index).ewm(alpha=1 / 14, adjust=False).mean() / df["atr"])
     minus_di = 100 * (pd.Series(minus_dm, index=df.index).ewm(alpha=1 / 14, adjust=False).mean() / df["atr"])
-    dx = (abs(plus_di - minus_di) / (plus_di + minus_di)) * 100
+    df["plus_di"] = plus_di
+    df["minus_di"] = minus_di
+    dx = (abs(plus_di - minus_di) / (plus_di + minus_di).replace(0, np.nan)) * 100
     df["adx"] = dx.ewm(alpha=1 / 14, adjust=False).mean()
 
-    df["vol_sma"] = df["volume"].rolling(window=20).mean()
+    df["vol_sma"] = df["volume"].rolling(window=20).mean().replace(0, np.nan)
     df["rvol"] = df["volume"] / df["vol_sma"]
 
     tp = (df["high"] + df["low"] + df["close"]) / 3
-    df["vwap20"] = (tp * df["volume"]).rolling(window=20).sum() / df["volume"].rolling(window=20).sum()
+    vol_sum = df["volume"].rolling(window=20).sum().replace(0, np.nan)
+    df["vwap20"] = (tp * df["volume"]).rolling(window=20).sum() / vol_sum
 
     return df
 
@@ -295,12 +297,12 @@ def calcular_niveles_operacion(df, senal):
     elif senal == "PULLBACK_EMA10":
         salida_1 = entrada + (atr * 1.8)
         salida_2 = entrada + (atr * 3.2)
-        stop_loss = min(entrada - (atr * 1.4), v["ema30"] * 0.995)
+        stop_loss = max(min(entrada - (atr * 1.4), v["ema30"] * 0.995), entrada - (atr * 2.2))
 
     else:
         salida_1 = entrada + (atr * 2.0)
         salida_2 = entrada + (atr * 3.8)
-        stop_loss = min(entrada - (atr * 1.5), v["ema30"] * 0.995)
+        stop_loss = max(min(entrada - (atr * 1.5), v["ema30"] * 0.995), entrada - (atr * 2.2))
 
     if stop_loss >= entrada:
         stop_loss = entrada - (atr * 1.0)
@@ -312,7 +314,7 @@ def calcular_niveles_operacion(df, senal):
     return entrada, salida_1, salida_2, stop_loss
 
 
-def confirmar_marco_menor(exchange, symbol, timeframe_principal):
+def confirmar_marco_menor(exchange, symbol, timeframe_principal, senal=None):
     # 1. Confirmación del marco menor (4H mira 1H | 1D mira 4H)
     tf_menor = "1h" if timeframe_principal == "4h" else "4h"
     try:
@@ -326,6 +328,9 @@ def confirmar_marco_menor(exchange, symbol, timeframe_principal):
                 return False
     except Exception:
         pass
+
+    if senal == "REBOTE_BAJISTA":
+        return True
 
     # 2. Confirmación del marco mayor (4H mira 1D | 1D mira 1W Semanal)
     tf_mayor = "1d" if timeframe_principal == "4h" else "1w"
@@ -349,6 +354,7 @@ def confirmar_marco_menor(exchange, symbol, timeframe_principal):
         pass
 
     return True
+
      
 def generar_informe_btc(exchange):
     precio_btc = 0.0
@@ -621,7 +627,7 @@ def escanear_bingx_spot(exchange, top150, timeframe):
                 time.sleep(0.25)
                 continue
 
-            if not confirmar_marco_menor(exchange, symbol, timeframe):
+            if not confirmar_marco_menor(exchange, symbol, timeframe, senal):
                 time.sleep(0.25)
                 continue
 
@@ -650,6 +656,7 @@ def escanear_bingx_spot(exchange, top150, timeframe):
                 enviar_telegram(msg)
                 registrar_operacion(symbol, timeframe, senal, entrada, salida_1, stop_loss, tipo_mercado="SPOT")
                 historial[clave] = datetime.now(timezone.utc).isoformat()
+                guardar_historial(historial)
                 alertas_enviadas += 1
                 print(f"[BINGX SPOT] Alerta {senal} enviada: {symbol} ({timeframe})")
 
@@ -727,7 +734,7 @@ def escanear_tradfi_bingx(timeframe):
                 time.sleep(0.25)
                 continue
 
-            if not confirmar_marco_menor(ex_swap, symbol, timeframe):
+            if not confirmar_marco_menor(ex_swap, symbol, timeframe, senal):
                 time.sleep(0.25)
                 continue
 
@@ -759,6 +766,7 @@ def escanear_tradfi_bingx(timeframe):
                     tipo_mercado=tipo_mercado, nombre_mostrar=nombre_limpio
                 )
                 historial[clave] = datetime.now(timezone.utc).isoformat()
+                guardar_historial(historial)
                 alertas_enviadas += 1
 
             time.sleep(0.25)
