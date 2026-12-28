@@ -76,18 +76,5 @@
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-27T20:29:58.200614+00:00",
     "horas_duracion": 72
-  },
-  {
-    "symbol": "NCSKXOM2USD/USDT:USDT",
-    "nombre_mostrar": "XOM",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "PULLBACK_EMA10",
-    "entrada": 161.30315000000002,
-    "salida": 162.18811081480348,
-    "recompra": 159.20770962586528,
-    "tipo_mercado": "ACCIONES",
-    "fecha_inicio": "2026-12-28T09:03:42.854264+00:00",
-    "horas_duracion": 72
   }
 ]
