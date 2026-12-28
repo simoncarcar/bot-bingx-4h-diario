@@ -65,16 +65,16 @@
     "horas_duracion": 72
   },
   {
-    "symbol": "NCSKAAPL2USD/USDT:USDT",
-    "nombre_mostrar": "AAPL",
+    "symbol": "RIVER/USDT",
+    "nombre_mostrar": "RIVER/USDT",
     "timeframe": "4h",
     "etiqueta_tf": "4H",
     "senal": "TENDENCIA",
-    "entrada": 345.83,
-    "salida": 347.61987023951946,
-    "recompra": 342.805192238959,
-    "tipo_mercado": "ACCIONES",
-    "fecha_inicio": "2026-12-28T12:03:31.080335+00:00",
+    "entrada": 1.4,
+    "salida": 1.572835288378136,
+    "recompra": 1.2424191673319074,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-28T13:32:38.497973+00:00",
     "horas_duracion": 72
   }
 ]
