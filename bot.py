@@ -776,6 +776,142 @@ def escanear_tradfi_bingx(timeframe):
 
     guardar_historial(historial)
     return alertas_enviadas
+    
+def verificar_y_enviar_reporte_diario(exchange, ex_swap=None):
+    ahora_arg = datetime.now(TZ_ARG)
+    fecha_hoy = ahora_arg.strftime("%Y-%m-%d")
+    if not (ahora_arg.hour == 22 and ahora_arg.minute >= 25):
+        return
+
+    historial = cargar_historial()
+    if historial.get("ultimo_reporte_diario") == fecha_hoy:
+        return
+
+    hace_24h = datetime.now(timezone.utc).timestamp() - 86400
+    c_4h = 0
+    c_1d = 0
+    c_tend = 0
+    c_pull = 0
+    c_rebote = 0
+
+    for clave, fecha_iso in historial.items():
+        if not clave.startswith("BINGX_") or not isinstance(fecha_iso, str):
+            continue
+        try:
+            ts = datetime.fromisoformat(fecha_iso).timestamp()
+        except Exception:
+            continue
+        if ts < hace_24h:
+            continue
+        if "_4h_" in clave:
+            c_4h += 1
+        elif "_1d_" in clave:
+            c_1d += 1
+        if clave.endswith("_TENDENCIA"):
+            c_tend += 1
+        elif clave.endswith("_PULLBACK_EMA10"):
+            c_pull += 1
+        elif clave.endswith("_REBOTE_BAJISTA"):
+            c_rebote += 1
+
+    ops = []
+    if os.path.exists("operaciones_activas.json"):
+        try:
+            with open("operaciones_activas.json", "r", encoding="utf-8") as f:
+                ops = json.load(f)
+        except Exception:
+            ops = []
+
+    total_24h = c_4h + c_1d
+    if total_24h == 0 and not ops:
+        historial["ultimo_reporte_diario"] = fecha_hoy
+        guardar_historial(historial)
+        return
+
+    tp_cnt = 0
+    bien_cnt = 0
+    recompra_cnt = 0
+    curso_cnt = 0
+    curso_pos = 0
+    dist_recompra = []
+    mejor_nombre = "s/d"
+    mejor_tf = ""
+    mejor_pct = -999.0
+
+    for op in ops:
+        entrada = float(op.get("entrada") or 0)
+        salida = float(op.get("salida") or 0)
+        recompra = float(op.get("recompra") or 0)
+        if entrada <= 0:
+            continue
+
+        if recompra > 0:
+            dist_recompra.append(((recompra - entrada) / entrada) * 100)
+
+        ex_uso = exchange if op.get("tipo_mercado") == "SPOT" else ex_swap
+        if ex_uso is None:
+            continue
+
+        tf = op.get("timeframe", "4h")
+        try:
+            velas = obtener_velas_seguro(ex_uso, op["symbol"], timeframe=tf, limit=60)
+            inicio_ms = int(datetime.fromisoformat(op["fecha_inicio"]).timestamp() * 1000)
+            posteriores = [v for v in velas if v[0] >= inicio_ms]
+            if not posteriores:
+                curso_cnt += 1
+                continue
+
+            max_high = max(float(v[2]) for v in posteriores)
+            min_low = min(float(v[3]) for v in posteriores)
+            ultimo_close = float(posteriores[-1][4])
+            max_favor = ((max_high - entrada) / entrada) * 100
+
+            if max_favor > mejor_pct:
+                mejor_pct = max_favor
+                mejor_nombre = op.get("nombre_mostrar", op["symbol"])
+                mejor_tf = op.get("etiqueta_tf", tf.upper())
+
+            if salida > 0 and max_high >= salida:
+                tp_cnt += 1
+            elif recompra > 0 and min_low <= recompra:
+                recompra_cnt += 1
+            elif max_favor >= 1.5:
+                bien_cnt += 1
+            else:
+                curso_cnt += 1
+                if ultimo_close > entrada:
+                    curso_pos += 1
+        except Exception:
+            curso_cnt += 1
+
+    eval_total = tp_cnt + bien_cnt + recompra_cnt + curso_cnt
+    efectividad = ((tp_cnt + bien_cnt + curso_pos) / eval_total) * 100 if eval_total else 0.0
+    prom_rec = f"{sum(dist_recompra) / len(dist_recompra):.1f}%" if dist_recompra else "s/d"
+    linea_mejor = (
+        f"{mejor_nombre} ({mejor_tf}) +{mejor_pct:.2f}%"
+        if mejor_pct > -999.0
+        else "s/d"
+    )
+
+    msg = (
+        f"📊 <b>RESUMEN ESTADÍSTICO DIARIO ({fecha_hoy})</b>\n"
+        f"🕒 Cierre de jornada (22:30 hs)\n\n"
+        f"📌 <b>Señales emitidas (24h):</b> {total_24h}\n"
+        f"• Spot/TradFi 4H: {c_4h} | Diaria: {c_1d}\n"
+        f"• Tendencia: {c_tend} | Pullback EMA10: {c_pull} | Rebote: {c_rebote}\n\n"
+        f"🎯 <b>Comportamiento real ({eval_total} en seguimiento):</b>\n"
+        f"✅ Salida aproximada alcanzada: <b>{tp_cnt}</b>\n"
+        f"🟢 Arrancó bien (≥1,5% a favor): <b>{bien_cnt}</b>\n"
+        f"🔄 Tocó zona de recompra: <b>{recompra_cnt}</b>\n"
+        f"⏳ En curso recientes: <b>{curso_cnt}</b> ({curso_pos} en positivo)\n\n"
+        f"📈 <b>Efectividad direccional real:</b> {efectividad:.1f}%\n"
+        f"🛡️ <b>Recompra promedio:</b> {prom_rec}\n"
+        f"🏆 <b>Mejor avance:</b> {linea_mejor}"
+    )
+
+    enviar_telegram(msg)
+    historial["ultimo_reporte_diario"] = fecha_hoy
+    guardar_historial(historial)
 
 if __name__ == "__main__":
     try:
@@ -789,5 +925,15 @@ if __name__ == "__main__":
 
         if (total_4h + total_1d + tradfi_4h + tradfi_1d) > 0:
             generar_informe_btc(ex)
+
+        try:
+            ex_swap_rep = ccxt.bingx({
+                "enableRateLimit": True,
+                "options": {"defaultType": "swap"},
+            })
+        except Exception:
+            ex_swap_rep = None
+        verificar_y_enviar_reporte_diario(ex, ex_swap_rep)
     except Exception as e:
         print(f"Error general en la ejecución: {e}")
+
