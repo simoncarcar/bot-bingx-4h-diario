@@ -184,8 +184,24 @@ def evaluar_senales_spot(df, timeframe="4h"):
     prev2 = df.iloc[-4]
     precio = v["close"]
 
+    atr_pct_max = 0.055 if timeframe == "4h" else 0.09
+    if (v["atr"] / precio) > atr_pct_max:
+        return None
+
+    velas_7d = 42 if timeframe == "4h" else 7
+    subida_7d_max = 0.25 if timeframe == "4h" else 0.35
+    base_7d = float(df["close"].iloc[-2 - velas_7d])
+    sin_pump_7d = ((precio - base_7d) / base_7d) <= subida_7d_max if base_7d > 0 else True
+
     adx_ok = v["adx"] > 18
     vol_ok = v["rvol"] >= 0.85
+    di_alcista = v["plus_di"] > v["minus_di"]
+    sobre_vwap = precio >= v["vwap20"]
+
+    rango_vela = max(v["high"] - v["low"], 1e-12)
+    cierre_fuerte = (v["close"] - v["low"]) / rango_vela >= 0.55
+    mult_atr = 1.8 if timeframe == "4h" else 2.0
+    no_extendida = (precio - v["ema10"]) <= (mult_atr * v["atr"])
 
     # 1. Tendencia Alcista
     emas_bull = precio > v["ema200"] and v["ema10"] > v["ema30"] > v["ema55"]
@@ -195,7 +211,18 @@ def evaluar_senales_spot(df, timeframe="4h"):
         and (prev["sqz_on"] or prev["sqz_val"] <= 0 or prev2["sqz_val"] <= 0)
     )
     rsi_bull = 45 <= v["rsi"] <= 72
-    if emas_bull and sqz_bull and adx_ok and vol_ok and rsi_bull:
+    if (
+        emas_bull
+        and sqz_bull
+        and adx_ok
+        and di_alcista
+        and vol_ok
+        and rsi_bull
+        and sobre_vwap
+        and cierre_fuerte
+        and no_extendida
+        and sin_pump_7d
+    ):
         return "TENDENCIA"
 
     # 2. Retroceso a EMA 10 en Tendencia Alcista
@@ -208,7 +235,18 @@ def evaluar_senales_spot(df, timeframe="4h"):
     )
     adx_fuerte_subiendo = v["adx"] > 23 and v["adx"] > prev["adx"]
     adx_tomando_fuerza = v["adx"] <= 23 and v["adx"] > prev["adx"] and prev["adx"] > prev2["adx"]
-    if tendencia_fondo and retroceso_ema10 and inicio_valle_verde and (adx_fuerte_subiendo or adx_tomando_fuerza) and vol_ok:
+    if (
+        tendencia_fondo
+        and retroceso_ema10
+        and inicio_valle_verde
+        and (adx_fuerte_subiendo or adx_tomando_fuerza)
+        and di_alcista
+        and vol_ok
+        and sobre_vwap
+        and cierre_fuerte
+        and no_extendida
+        and sin_pump_7d
+    ):
         return "PULLBACK_EMA10"
 
     # 3. Rebote en Tendencia Bajista
@@ -217,11 +255,10 @@ def evaluar_senales_spot(df, timeframe="4h"):
     sube_a_ema10 = precio > v["ema10"] and (prev["close"] <= prev["ema10"] or prev2["close"] <= prev2["ema10"])
     valle_verde_activo = v["sqz_val"] > 0 and v["sqz_val"] > prev["sqz_val"]
     adx_sin_fuerza = v["adx"] < 23 or v["adx"] < prev["adx"]
-    if contexto_bajista and altos_mas_altos and sube_a_ema10 and valle_verde_activo and adx_sin_fuerza and vol_ok:
+    if contexto_bajista and altos_mas_altos and sube_a_ema10 and valle_verde_activo and adx_sin_fuerza and vol_ok and cierre_fuerte:
         return "REBOTE_BAJISTA"
-        
-    return None
 
+    return None
 
 def calcular_niveles_operacion(df, senal):
     sub = df.iloc[:-1].tail(30)
