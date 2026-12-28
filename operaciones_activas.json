@@ -39,19 +39,6 @@
     "horas_duracion": 72
   },
   {
-    "symbol": "UNI/USDT",
-    "nombre_mostrar": "UNI/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 4.659,
-    "salida": 4.862034317718742,
-    "recompra": 4.419392879989534,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-27T12:02:26.463043+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "PUMP/USDT",
     "nombre_mostrar": "PUMP/USDT",
     "timeframe": "4h",
@@ -75,6 +62,19 @@
     "recompra": 0.13907445730735352,
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-27T20:29:58.200614+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "NCSKAAPL2USD/USDT:USDT",
+    "nombre_mostrar": "AAPL",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 345.83,
+    "salida": 347.61987023951946,
+    "recompra": 342.805192238959,
+    "tipo_mercado": "ACCIONES",
+    "fecha_inicio": "2026-12-28T12:03:31.080335+00:00",
     "horas_duracion": 72
   }
 ]
