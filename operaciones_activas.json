@@ -78,19 +78,6 @@
     "horas_duracion": 72
   },
   {
-    "symbol": "USD1/USDT",
-    "nombre_mostrar": "USD1/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 0.9956909,
-    "salida": 0.9970957803451587,
-    "recompra": 0.994637239741131,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-29T00:02:06.860102+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "NCSKAVGO2USD/USDT:USDT",
     "nombre_mostrar": "AVGO",
     "timeframe": "4h",
