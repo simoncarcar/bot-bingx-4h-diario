@@ -39,19 +39,6 @@
     "horas_duracion": 72
   },
   {
-    "symbol": "RIVER/USDT",
-    "nombre_mostrar": "RIVER/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 1.4,
-    "salida": 1.572835288378136,
-    "recompra": 1.2424191673319074,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-28T13:32:38.497973+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "VVV/USDT",
     "nombre_mostrar": "VVV/USDT",
     "timeframe": "4h",
