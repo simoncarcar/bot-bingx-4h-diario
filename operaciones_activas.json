@@ -65,19 +65,6 @@
     "horas_duracion": 72
   },
   {
-    "symbol": "NCSKUSAR2USD/USDT:USDT",
-    "nombre_mostrar": "USAR",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 6.97,
-    "salida": 7.568764707242084,
-    "recompra": 6.340240724858697,
-    "tipo_mercado": "ACCIONES",
-    "fecha_inicio": "2026-12-28T21:03:42.721421+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "NCSKAVGO2USD/USDT:USDT",
     "nombre_mostrar": "AVGO",
     "timeframe": "4h",
