@@ -89,5 +89,18 @@
     "tipo_mercado": "ACCIONES",
     "fecha_inicio": "2026-12-29T00:03:28.903302+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "NCSKAMZN2USD/USDT:USDT",
+    "nombre_mostrar": "AMZN",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 273.76075000000003,
+    "salida": 275.95475710631104,
+    "recompra": 271.5758324649231,
+    "tipo_mercado": "ACCIONES",
+    "fecha_inicio": "2026-12-29T04:33:26.540166+00:00",
+    "horas_duracion": 72
   }
 ]
