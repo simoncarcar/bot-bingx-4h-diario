@@ -76,5 +76,18 @@
     "tipo_mercado": "ACCIONES",
     "fecha_inicio": "2026-12-29T04:33:26.540166+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "ALGO/USDT",
+    "nombre_mostrar": "ALGO/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 0.113,
+    "salida": 0.1203594313464902,
+    "recompra": 0.10649902111879374,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-29T21:02:36.919902+00:00",
+    "horas_duracion": 72
   }
 ]
