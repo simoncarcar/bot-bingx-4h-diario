@@ -89,5 +89,18 @@
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-30T12:02:12.667292+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "NCSKIBMR2USD/USDT:USDT",
+    "nombre_mostrar": "IBMR",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 285.30485,
+    "salida": 287.72229485856474,
+    "recompra": 282.64566065557875,
+    "tipo_mercado": "ACCIONES",
+    "fecha_inicio": "2026-12-30T13:33:36.117699+00:00",
+    "horas_duracion": 72
   }
 ]
