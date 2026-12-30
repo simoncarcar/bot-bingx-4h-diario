@@ -76,5 +76,18 @@
     "tipo_mercado": "ACCIONES",
     "fecha_inicio": "2026-12-30T04:33:39.740828+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "WFI/USDT",
+    "nombre_mostrar": "WFI/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 2.05425124,
+    "salida": 2.0797724076345814,
+    "recompra": 2.029527339324967,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-30T12:02:12.667292+00:00",
+    "horas_duracion": 72
   }
 ]
