@@ -154,18 +154,5 @@
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-31T03:03:47.940765+00:00",
     "horas_duracion": 240
-  },
-  {
-    "symbol": "SKEY/USDT",
-    "nombre_mostrar": "SKEY/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 0.0008240895,
-    "salida": 0.0008592773665064038,
-    "recompra": 0.0007853828468429559,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-31T04:32:38.418580+00:00",
-    "horas_duracion": 72
   }
 ]
