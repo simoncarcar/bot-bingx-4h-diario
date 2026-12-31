@@ -26,19 +26,6 @@
     "horas_duracion": 240
   },
   {
-    "symbol": "VVV/USDT",
-    "nombre_mostrar": "VVV/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 36.48564,
-    "salida": 38.90614896025132,
-    "recompra": 32.38443271653275,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-28T21:02:38.446486+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "UNI/USDT",
     "nombre_mostrar": "UNI/USDT",
     "timeframe": "4h",
@@ -49,19 +36,6 @@
     "recompra": 4.541917613478656,
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-30T16:32:11.253351+00:00",
-    "horas_duracion": 72
-  },
-  {
-    "symbol": "CRYPGPT/USDT",
-    "nombre_mostrar": "CRYPGPT/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 0.08947538499999999,
-    "salida": 0.09169527275589073,
-    "recompra": 0.08781046918308194,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-31T00:02:21.211522+00:00",
     "horas_duracion": 72
   },
   {
