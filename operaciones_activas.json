@@ -143,19 +143,6 @@
     "horas_duracion": 240
   },
   {
-    "symbol": "PENGU/USDT",
-    "nombre_mostrar": "PENGU/USDT",
-    "timeframe": "1d",
-    "etiqueta_tf": "Diaria",
-    "senal": "REBOTE_BAJISTA",
-    "entrada": 0.003549,
-    "salida": 0.003564,
-    "recompra": 0.0032377506583073632,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-31T00:03:27.259027+00:00",
-    "horas_duracion": 240
-  },
-  {
     "symbol": "OP/USDT",
     "nombre_mostrar": "OP/USDT",
     "timeframe": "1d",
