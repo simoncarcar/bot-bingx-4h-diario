@@ -154,5 +154,18 @@
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2026-12-31T00:03:40.797613+00:00",
     "horas_duracion": 240
+  },
+  {
+    "symbol": "FIL/USDT",
+    "nombre_mostrar": "FIL/USDT",
+    "timeframe": "1d",
+    "etiqueta_tf": "Diaria",
+    "senal": "REBOTE_BAJISTA",
+    "entrada": 0.4526,
+    "salida": 0.4826,
+    "recompra": 0.4130728716113936,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2026-12-31T03:03:47.940765+00:00",
+    "horas_duracion": 240
   }
 ]
