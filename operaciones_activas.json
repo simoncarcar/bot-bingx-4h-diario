@@ -65,19 +65,6 @@
     "horas_duracion": 72
   },
   {
-    "symbol": "WLD/USDT",
-    "nombre_mostrar": "WLD/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 0.2591,
-    "salida": 0.2738679148569865,
-    "recompra": 0.24670991767309902,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-31T00:02:27.653101+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "SOL/USDT",
     "nombre_mostrar": "SOL/USDT",
     "timeframe": "1d",
