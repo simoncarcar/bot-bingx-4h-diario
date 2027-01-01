@@ -76,5 +76,31 @@
     "tipo_mercado": "ACCIONES",
     "fecha_inicio": "2027-01-01T04:33:18.396908+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "CTM/USDT",
+    "nombre_mostrar": "CTM/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "PULLBACK_EMA10",
+    "entrada": 0.19621,
+    "salida": 0.20079208259875228,
+    "recompra": 0.19264615797874823,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2027-01-01T09:02:05.962801+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "FLT/USDT",
+    "nombre_mostrar": "FLT/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 0.0031,
+    "salida": 0.0032100509112753853,
+    "recompra": 0.003017461816543461,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2027-01-01T09:02:11.270888+00:00",
+    "horas_duracion": 72
   }
 ]
