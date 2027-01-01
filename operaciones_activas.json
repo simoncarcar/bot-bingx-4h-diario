@@ -1,18 +1,5 @@
 [
   {
-    "symbol": "LQR/USDT",
-    "nombre_mostrar": "LQR/USDT",
-    "timeframe": "1d",
-    "etiqueta_tf": "Diaria",
-    "senal": "PULLBACK_EMA10",
-    "entrada": 0.149244,
-    "salida": 0.1807857363033572,
-    "recompra": 0.11831205840506999,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-22T00:03:01.543638+00:00",
-    "horas_duracion": 240
-  },
-  {
     "symbol": "UNI/USDT",
     "nombre_mostrar": "UNI/USDT",
     "timeframe": "4h",
