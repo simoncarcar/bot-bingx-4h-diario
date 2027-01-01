@@ -102,5 +102,18 @@
     "tipo_mercado": "SPOT",
     "fecha_inicio": "2027-01-01T09:02:11.270888+00:00",
     "horas_duracion": 72
+  },
+  {
+    "symbol": "APT/USDT",
+    "nombre_mostrar": "APT/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "REBOTE_BAJISTA",
+    "entrada": 0.3321,
+    "salida": 0.33501592639418104,
+    "recompra": 0.322604327379064,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2027-01-01T15:02:51.422592+00:00",
+    "horas_duracion": 72
   }
 ]
