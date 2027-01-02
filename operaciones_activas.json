@@ -13,45 +13,6 @@
     "horas_duracion": 72
   },
   {
-    "symbol": "ADA/USDT",
-    "nombre_mostrar": "ADA/USDT",
-    "timeframe": "1d",
-    "etiqueta_tf": "Diaria",
-    "senal": "REBOTE_BAJISTA",
-    "entrada": 0.1265,
-    "salida": 0.136,
-    "recompra": 0.11837225382193195,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-31T00:03:12.080333+00:00",
-    "horas_duracion": 240
-  },
-  {
-    "symbol": "WLD/USDT",
-    "nombre_mostrar": "WLD/USDT",
-    "timeframe": "1d",
-    "etiqueta_tf": "Diaria",
-    "senal": "REBOTE_BAJISTA",
-    "entrada": 0.2591,
-    "salida": 0.26727062916285416,
-    "recompra": 0.23574025072225044,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-31T00:03:17.035689+00:00",
-    "horas_duracion": 240
-  },
-  {
-    "symbol": "INJ/USDT",
-    "nombre_mostrar": "INJ/USDT",
-    "timeframe": "1d",
-    "etiqueta_tf": "Diaria",
-    "senal": "REBOTE_BAJISTA",
-    "entrada": 5.129,
-    "salida": 5.399,
-    "recompra": 4.703784011086822,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-31T00:03:19.995500+00:00",
-    "horas_duracion": 240
-  },
-  {
     "symbol": "FIL/USDT",
     "nombre_mostrar": "FIL/USDT",
     "timeframe": "1d",
@@ -75,6 +36,19 @@
     "recompra": 386.140645709682,
     "tipo_mercado": "ACCIONES",
     "fecha_inicio": "2027-01-01T04:33:18.396908+00:00",
+    "horas_duracion": 72
+  },
+  {
+    "symbol": "USD1/USDT",
+    "nombre_mostrar": "USD1/USDT",
+    "timeframe": "4h",
+    "etiqueta_tf": "4H",
+    "senal": "TENDENCIA",
+    "entrada": 0.9959678999999999,
+    "salida": 0.9977624749476544,
+    "recompra": 0.994621968789259,
+    "tipo_mercado": "SPOT",
+    "fecha_inicio": "2027-01-02T00:02:07.129233+00:00",
     "horas_duracion": 72
   }
 ]
