@@ -1,18 +1,5 @@
 [
   {
-    "symbol": "UNI/USDT",
-    "nombre_mostrar": "UNI/USDT",
-    "timeframe": "4h",
-    "etiqueta_tf": "4H",
-    "senal": "TENDENCIA",
-    "entrada": 4.821235,
-    "salida": 5.075159896837585,
-    "recompra": 4.541917613478656,
-    "tipo_mercado": "SPOT",
-    "fecha_inicio": "2026-12-30T16:32:11.253351+00:00",
-    "horas_duracion": 72
-  },
-  {
     "symbol": "FIL/USDT",
     "nombre_mostrar": "FIL/USDT",
     "timeframe": "1d",
